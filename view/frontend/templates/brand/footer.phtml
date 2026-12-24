@@ -1,0 +1,7 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Brand\Header $block */
+$brand = $block->brand();
+?>
+<?php if ($brand && $brand['cms_block_bottom'] !== ''): ?>
+    <?= /* @noEscape */ $block->content($brand['cms_block_bottom']) ?>
+<?php endif; ?>

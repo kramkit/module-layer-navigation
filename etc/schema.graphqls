@@ -1,0 +1,182 @@
+type Query {
+    kramkitBrands(
+        pageSize: Int! = 20
+        currentPage: Int! = 1
+        search: String
+        letter: String
+        showEmpty: Boolean
+        popup: Boolean = false
+        display: KramKitBrandDisplayInput
+    ): KramKitBrandPage!
+        @resolver(class: "KramKit\\LayerNavigation\\Model\\Resolver\\BrandDirectory")
+        @cache(cacheable: false)
+    kramkitBrandSlider(limit: Int! = 12, sort: KramKitBrandSort = position, showEmpty: Boolean): [KramKitBrand!]!
+        @resolver(class: "KramKit\\LayerNavigation\\Model\\Resolver\\BrandDirectory")
+        @cache(cacheable: false)
+    kramkitBrandSliderDisplay(
+        limit: Int! = 12
+        showEmpty: Boolean
+        display: KramKitBrandDisplayInput
+    ): KramKitBrandSliderResult!
+        @resolver(class: "KramKit\\LayerNavigation\\Model\\Resolver\\BrandDirectory")
+        @cache(cacheable: false)
+    kramkitBrandRelated(productId: Int!, limit: Int): KramKitBrandRelated
+        @resolver(class: "KramKit\\LayerNavigation\\Model\\Resolver\\BrandRelated")
+        @cache(cacheable: false)
+    kramkitBrandSettings: KramKitBrandSettings!
+        @resolver(class: "KramKit\\LayerNavigation\\Model\\Resolver\\Settings")
+        @cache(cacheable: false)
+}
+
+interface ProductInterface {
+    kramkit_more_from_brand(limit: Int): [KramKitBrandProduct!]
+        @resolver(class: "KramKit\\LayerNavigation\\Model\\Resolver\\MoreFromBrand")
+        @cache(cacheable: false)
+}
+
+type KramKitBrandPage {
+    items: [KramKitBrand!]!
+    total_count: Int!
+    available_letters: [String!]!
+    page_info: KramKitBrandPageInfo!
+    display: KramKitBrandDisplay!
+}
+
+type KramKitBrandPageInfo {
+    current_page: Int!
+    page_size: Int!
+    total_pages: Int!
+}
+
+type KramKitBrand {
+    id: ID!
+    label: String!
+    count: Int!
+    letter: String!
+    slug: String!
+    url: String!
+    image: String
+    small_image: String
+    alt: String!
+    description: String!
+    short_description: String!
+    small_alt: String!
+    meta_title: String!
+    meta_description: String!
+    meta_keywords: String!
+    position: Int
+    slider_position: Int
+    show_directory: Boolean!
+    show_slider: Boolean!
+}
+
+type KramKitBrandProduct {
+    uid: ID!
+    sku: String!
+    name: String!
+    url: String!
+}
+
+type KramKitBrandSettings {
+    store_code: String!
+    enabled: Boolean!
+    attribute_code: String
+    attribute_label: String
+    directory_url: String
+    show_menu: Boolean!
+    show_account: Boolean!
+    show_product_logo: Boolean!
+    show_listing_logo: Boolean!
+    show_related: Boolean!
+    more_limit: Int!
+    menu_label: String!
+    menu_position: String!
+    popup_enabled: Boolean!
+    popup_logos: Boolean!
+    popup_counts: Boolean!
+    popup_alphabet: Boolean!
+    popup_empty_letters: Boolean!
+    popup_show_empty: Boolean!
+    popup_image_width: Int!
+    popup_image_height: Int!
+    tooltip_directory: Boolean!
+    tooltip_product: Boolean!
+    tooltip_listing: Boolean!
+    tooltip_template: String!
+    related_title_template: String!
+}
+
+type KramKitBrandRelated {
+    title: String!
+    items: [KramKitBrandProduct!]!
+}
+
+type KramKitBrandSliderResult {
+    items: [KramKitBrand!]!
+    display: KramKitBrandDisplay!
+}
+
+enum KramKitBrandSort {
+    position
+    name
+}
+
+input KramKitBrandDisplayInput {
+    title: String
+    columns: Int
+    width: Int
+    image_width: Int
+    image_height: Int
+    background: String
+    color: String
+    logos: Boolean
+    labels: Boolean
+    counts: Boolean
+    search: Boolean
+    alphabet: Boolean
+    empty_letters: Boolean
+    arrows: Boolean
+    pagination: Boolean
+    drag: Boolean
+    loop: Boolean
+    autoplay_seconds: Int
+    sort: KramKitBrandSort
+}
+
+type KramKitBrandDisplay {
+    title: String!
+    columns: Int!
+    width: Int!
+    image_width: Int!
+    image_height: Int!
+    background: String
+    color: String
+    logos: Boolean!
+    labels: Boolean!
+    counts: Boolean!
+    search: Boolean!
+    alphabet: Boolean!
+    empty_letters: Boolean!
+    arrows: Boolean!
+    pagination: Boolean!
+    drag: Boolean!
+    loop: Boolean!
+    autoplay_seconds: Int!
+    sort: KramKitBrandSort!
+}
+
+input KramKitFacetUsageInput {
+    attribute: String!
+    option: Int!
+}
+
+type Mutation {
+    kramkitRecordFilterUsage(
+        receipt: String!
+        sessionToken: String
+        categoryId: Int = 0
+        added: [KramKitFacetUsageInput!]!
+        selection: [KramKitFacetUsageInput!]
+        emptyResult: Boolean
+    ): Boolean! @resolver(class: "KramKit\\LayerNavigation\\Model\\Resolver\\RecordUsage")
+}

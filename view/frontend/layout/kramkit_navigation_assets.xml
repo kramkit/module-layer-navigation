@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="KramKit_LayerNavigation::css/facets.css"/>
+        <script src="KramKit_LayerNavigation::js/facets.js" defer="defer"/>
+        <css src="KramKit_LayerNavigation::css/profiles.css"/>
+        <css src="KramKit_LayerNavigation::css/navigation.css"/>
+        <script src="KramKit_LayerNavigation::js/navigation.js" defer="defer"/>
+        <script src="KramKit_LayerNavigation::js/views.js" defer="defer"/>
+        <css src="KramKit_LayerNavigation::css/range.css"/>
+        <script src="KramKit_LayerNavigation::js/range.js" defer="defer"/>
+        <css src="KramKit_LayerNavigation::css/presentation.css"/>
+        <script src="KramKit_LayerNavigation::js/presentation.js" defer="defer"/>
+        <css src="KramKit_LayerNavigation::css/scroll.css"/>
+        <script src="KramKit_LayerNavigation::js/scroll.js" defer="defer"/>
+        <script src="KramKit_LayerNavigation::js/analytics.js" defer="defer"/>
+    </head>
+    <body>
+        <referenceBlock name="kramkit.navigation.context" template="KramKit_LayerNavigation::navigation.phtml"/>
+        <referenceContainer name="content">
+            <block class="KramKit\LayerNavigation\Block\Presentation\Filters" name="kramkit.presentation.filters"
+                   before="-" template="KramKit_LayerNavigation::presentation/filters.phtml"/>
+            <block class="KramKit\LayerNavigation\Block\Presentation\Categories" name="kramkit.presentation.categories"
+                   after="kramkit.presentation.filters" template="KramKit_LayerNavigation::presentation/categories.phtml"/>
+            <block class="KramKit\LayerNavigation\Block\Scroll\Controls" name="kramkit.navigation.scroll"
+                   after="-" template="KramKit_LayerNavigation::scroll/controls.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="before.body.end">
+            <block class="KramKit\LayerNavigation\Block\Presentation\CategoryCounts"
+                   name="kramkit.presentation.category_counts" template="KramKit_LayerNavigation::presentation/category-counts.phtml"/>
+            <block class="KramKit\LayerNavigation\Block\Analytics\Marker" name="kramkit.navigation.usage"
+                   template="KramKit_LayerNavigation::analytics/marker.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

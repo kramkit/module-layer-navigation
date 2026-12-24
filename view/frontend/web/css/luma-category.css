@@ -1,0 +1,110 @@
+/* The stock SVG is rendered with a width but no height. Use its intrinsic
+   proportions until the image loads, without overriding an uploaded logo. */
+.page-header .logo > img[src*="/Magento/luma/"][src$="/images/logo.svg"][width]:not([height]) {
+    aspect-ratio: auto 148 / 43;
+}
+
+/* The active menu link adds a 3px underline to Luma's 47px line after initialization. */
+@media (min-width: 768px) {
+    .nav-sections .navigation > ul:has(> .level0) {
+        min-block-size: 50px;
+    }
+
+    /* Customer data fills this initially empty greeting after the first paint. */
+    .header.panel > .header.links > .greet.welcome {
+        min-inline-size: 12em;
+        text-align: end;
+    }
+}
+
+/* Match the native closed accordion until Magento takes over. If the widget fails to
+   start, restore the ordinary links after six seconds. No script means no waiting. */
+@media (min-width: 768px) and (scripting: enabled) {
+    #layered-filter-block #narrow-by-list > .filter-options-item[data-role="collapsible"]:not([data-collapsible], .active)
+        > .filter-options-content:not([aria-hidden], :target, :focus-within):not(:has(
+            :target, [data-kk-special-expansion="always"], [data-kk-special-expansion="desktop"]
+        )) {
+        animation: kk-await-filter 0s 6s backwards;
+    }
+}
+
+@keyframes kk-await-filter {
+    from {
+        block-size: 0;
+        margin-block: 0;
+        padding-block: 0;
+        overflow: hidden;
+        visibility: hidden;
+    }
+}
+
+/* On a direct visit past page one, the previous button and first page label
+   precede the cards. The list stops being the first child as soon as they mount. */
+@media (scripting: enabled) and (min-width: 768px) {
+    .products-grid:has(~ [data-kk-scroll][data-list-selector=""]:not([data-current="1"], [data-desktop="off"])) {
+        --kk-reserve-previous: 1;
+    }
+}
+
+@media (scripting: enabled) and (max-width: 767px) {
+    .products-grid:has(~ [data-kk-scroll][data-list-selector=""]:not([data-current="1"], [data-mobile="off"])) {
+        --kk-reserve-previous: 1;
+        /* The control's bottom margin collapses into the mobile list's top margin. */
+        --kk-previous-gap: 0px;
+    }
+}
+
+.products-grid:has(~ [data-kk-scroll][data-markers="1"]) {
+    --kk-label-space: calc(1.4rem * 1.4 + 0.75rem + var(--kk-label-border, 0px));
+}
+
+.products-grid:has(~ [data-kk-scroll][data-marker-style="pill"]) {
+    --kk-label-border: 2px;
+}
+
+/* Keep the button's 44px target, borders and bottom margin outside the list.
+   The page label belongs inside it, so both boxes keep their final positions. */
+.page-layout-2columns-left .column.main > .products-grid:has(> ol.product-items:first-child) {
+    padding-block-start: calc(var(--kk-reserve-previous, 0) * (46px + var(--kk-previous-gap, 0.75rem)));
+}
+
+.page-layout-2columns-left .column.main > .products-grid > ol.product-items:first-child {
+    padding-block-start: calc(var(--kk-reserve-previous, 0) * var(--kk-label-space, 0px));
+}
+
+/* Page labels are list items too. Let product widths drive wrapping without
+   counting the labels as products in Luma's positional margin rules. */
+.page-products.page-layout-2columns-left .column.main .products-grid > ol.product-items:has(> .kk-scroll__page) {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 2%;
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+    .page-products.page-layout-2columns-left .column.main .products-grid > ol.product-items:has(> .kk-scroll__page) {
+        column-gap: 0;
+    }
+}
+
+.page-products.page-layout-2columns-left .column.main .products-grid > ol.product-items:has(> .kk-scroll__page) > .product-item {
+    margin-inline-start: 0;
+}
+
+.products-grid > ol.product-items > .kk-scroll__page {
+    box-sizing: border-box;
+    font-size: 1.4rem;
+    letter-spacing: normal;
+    line-height: 1.4;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Place the first label in the existing gap above the grid. */
+.page-layout-2columns-left .products-grid > .kk-scroll--previous[hidden] + ol.product-items > .kk-scroll__page:first-child {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 0;
+    max-inline-size: 100%;
+}

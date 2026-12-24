@@ -1,0 +1,17 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$brand = $block->getData('brand');
+$tooltip = $block->getData('tooltip');
+[$width, $height] = $block->getData('logo_dimensions');
+?>
+<?php if ($block->getData('show_logo')): ?>
+    <a class="kk-brand-logo" href="<?= $escaper->escapeUrl($brand['url']) ?>" aria-label="<?= $escaper->escapeHtmlAttr($brand['label']) ?>">
+        <img src="<?= $escaper->escapeUrl($brand['small_image']) ?>" alt="<?= $escaper->escapeHtmlAttr($brand['small_alt']) ?>"
+             <?php if (is_int($width)): ?>width="<?= (int) $width ?>"<?php endif; ?>
+             <?php if (is_int($height)): ?>height="<?= (int) $height ?>"<?php endif; ?>
+             style="inline-size: <?= $escaper->escapeHtmlAttr(is_int($width) ? $width . 'px' : $width) ?>;
+                    block-size: <?= $escaper->escapeHtmlAttr(is_int($height) ? $height . 'px' : $height) ?>" loading="lazy">
+    </a>
+<?php endif; ?>
+<?php require __DIR__ . '/tooltip.phtml'; ?>

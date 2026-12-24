@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_navigation_usage_day" resource="default" engine="innodb" comment="Daily Local Facet Usage">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="date" name="day" nullable="false" comment="UTC Day"/>
+        <column xsi:type="smallint" name="attribute_id" unsigned="true" nullable="false" comment="Product Attribute ID"/>
+        <column xsi:type="int" name="option_id" unsigned="true" nullable="false" comment="Attribute Option ID"/>
+        <column xsi:type="bigint" name="uses" unsigned="true" nullable="false" default="0" comment="Applied Option Uses"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="day"/>
+            <column name="attribute_id"/>
+            <column name="option_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_USAGE_DAY_STORE" table="kramkit_navigation_usage_day"
+                    column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_USAGE_DAY_ATTRIBUTE" table="kramkit_navigation_usage_day"
+                    column="attribute_id" referenceTable="eav_attribute" referenceColumn="attribute_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_USAGE_DAY_OPTION" table="kramkit_navigation_usage_day"
+                    column="option_id" referenceTable="eav_attribute_option" referenceColumn="option_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_navigation_usage_receipt" resource="default" engine="innodb" comment="Short-Lived Facet Usage Receipts">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="varchar" name="session_token" length="32" nullable="true" comment="Optional Daily Tab Token"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" default="0" comment="Category ID"/>
+        <column xsi:type="varchar" name="receipt" length="32" nullable="false" comment="Random Submission Receipt"/>
+        <column xsi:type="date" name="day" nullable="false" comment="UTC Day"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="receipt"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_USAGE_RECEIPT_STORE" table="kramkit_navigation_usage_receipt"
+                    column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="KK_NAV_USAGE_RECEIPT_DAY" indexType="btree"><column name="day"/></index>
+    </table>
+    <table name="kramkit_navigation_brand" resource="default" engine="innodb" comment="Brand Details by Store View">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="option_id" unsigned="true" nullable="false" comment="Attribute Option ID"/>
+        <column xsi:type="mediumtext" name="details" nullable="true" comment="Validated Brand Details"/>
+        <column xsi:type="smallint" name="slider" unsigned="true" nullable="true" comment="Slider Visibility Override"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="option_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_BRAND_STORE" table="kramkit_navigation_brand"
+                    column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_BRAND_OPTION" table="kramkit_navigation_brand"
+                    column="option_id" referenceTable="eav_attribute_option" referenceColumn="option_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_navigation_usage_category" resource="default" engine="innodb" comment="Daily Applied Filter Category">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="date" name="day" nullable="false" comment="UTC Day"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID or zero for search"/>
+        <column xsi:type="int" name="uses" unsigned="true" nullable="false" default="0" comment="Applications"/>
+        <column xsi:type="smallint" name="attribute_id" unsigned="true" nullable="false" comment="Attribute ID"/>
+        <column xsi:type="int" name="option_id" unsigned="true" nullable="false" comment="Option ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="day"/>
+            <column name="category_id"/>
+            <column name="attribute_id"/>
+            <column name="option_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_USAGE_CATEGORY_STORE" table="kramkit_navigation_usage_category"
+                    column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_navigation_usage_selection" resource="default" engine="innodb" comment="Daily Applied Filter Selection">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="date" name="day" nullable="false" comment="UTC Day"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID or zero for search"/>
+        <column xsi:type="int" name="uses" unsigned="true" nullable="false" default="0" comment="Applications"/>
+        <column xsi:type="int" name="verified_uses" unsigned="true" nullable="false" default="0" comment="Verified Non-Empty Applications"/>
+        <column xsi:type="varchar" name="selection" length="575" nullable="false" comment="Ordered attribute and option IDs"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="day"/>
+            <column name="category_id"/>
+            <column name="selection"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_USAGE_SELECTION_STORE" table="kramkit_navigation_usage_selection"
+                    column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_navigation_usage_empty" resource="default" engine="innodb" comment="Daily Empty Filter Results by Attribute">
+        <column xsi:type="smallint" name="website_id" unsigned="true" nullable="false" comment="Website ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="date" name="day" nullable="false" comment="UTC Day"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID or Zero for Other Listings"/>
+        <column xsi:type="smallint" name="attribute_id" unsigned="true" nullable="false" comment="Product Attribute ID"/>
+        <column xsi:type="bigint" name="uses" unsigned="true" nullable="false" default="0" comment="Empty Results"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="day"/>
+            <column name="website_id"/>
+            <column name="category_id"/>
+            <column name="attribute_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_USAGE_EMPTY_WEBSITE" table="kramkit_navigation_usage_empty"
+                    column="website_id" referenceTable="store_website" referenceColumn="website_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_USAGE_EMPTY_STORE" table="kramkit_navigation_usage_empty"
+                    column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_USAGE_EMPTY_ATTRIBUTE" table="kramkit_navigation_usage_empty"
+                    column="attribute_id" referenceTable="eav_attribute" referenceColumn="attribute_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_navigation_adaptive_order" resource="default" engine="innodb" comment="Adaptive Filter Order Snapshots">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID or Zero for Other Listings"/>
+        <column xsi:type="mediumtext" name="scores" nullable="false" comment="Attribute Priorities"/>
+        <column xsi:type="date" name="as_of" nullable="false" comment="First Excluded UTC Day"/>
+        <column xsi:type="smallint" name="window_days" unsigned="true" nullable="false" comment="Complete Days in the Window"/>
+        <column xsi:type="smallint" name="minimum_uses" unsigned="true" nullable="false" comment="Minimum Non-Empty Applications"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="store_id"/>
+            <column name="category_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KK_NAV_ADAPTIVE_ORDER_STORE" table="kramkit_navigation_adaptive_order"
+                    column="store_id" referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+    </table>
+</schema>

@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="range" translate="label" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Price and Numeric Ranges</label>
+        <field id="price_enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Show Price Range Controls</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+        <field id="price_step" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Price Slider Step</label>
+            <validate>validate-number validate-greater-than-zero</validate>
+            <comment>Enter a positive number in the displayed currency. Leave blank for 0.01.</comment>
+        </field>
+        <field id="price_interval_calculation" translate="label comment" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Price Interval Calculation</label>
+            <comment>Choose how the price interval links are grouped. This setting is shared with Magento Catalog configuration.</comment>
+            <source_model>Magento\Catalog\Model\Config\Source\Price\Step</source_model>
+            <config_path>catalog/layered_navigation/price_range_calculation</config_path>
+        </field>
+        <field id="price_interval_step" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Price Interval Step</label>
+            <comment>Set the width of the price interval links when Price Interval Calculation is Manual.</comment>
+            <validate>validate-number validate-number-range number-range-0.01-9999999999999999</validate>
+            <config_path>catalog/layered_navigation/price_range_step</config_path>
+            <depends>
+                <field id="price_interval_calculation">manual</field>
+            </depends>
+        </field>
+        <field id="decimal" translate="label comment" type="textarea" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Decimal Attribute Range Settings</label>
+            <frontend_model>KramKit\LayerNavigation\Block\Adminhtml\DecimalRanges</frontend_model>
+            <backend_model>KramKit\LayerNavigation\Model\Range\DecimalBackend</backend_model>
+            <comment>Optional bounds are in the attribute's original units. Remove all rows to clear the range settings at this scope.</comment>
+        </field>
+        <field id="appearance" translate="label" type="select" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Track and Handle Design</label>
+            <source_model>KramKit\LayerNavigation\Model\Range\Appearance</source_model>
+        </field>
+        <field id="price_multi" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Allow Additional Price Ranges</label>
+            <comment>With price controls enabled, customers can combine up to eight ranges. Products in overlapping intervals appear once.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+        <field id="color" translate="label comment" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Handle Accent Color</label>
+            <comment>Optional hexadecimal color in #RRGGBB format.</comment>
+        </field>
+        <field id="price_mode" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Price Range Display Mode</label>
+            <source_model>KramKit\LayerNavigation\Model\Range\DisplayMode</source_model>
+        </field>
+        <field id="price_min" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Minimum Price for Range Controls</label>
+            <validate>validate-number validate-zero-or-greater</validate>
+            <comment>Enter a minimum in the displayed currency or leave it blank to use the current results.</comment>
+        </field>
+        <field id="price_max" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Maximum Price for Range Controls</label>
+            <validate>validate-number validate-zero-or-greater</validate>
+            <comment>Enter a maximum in the displayed currency or leave it blank to use the current results.</comment>
+        </field>
+        <field id="price_unit" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Custom Price Unit</label>
+            <comment>Leave blank to use the current store currency.</comment>
+        </field>
+        <field id="price_unit_position" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Custom Price Unit Position</label>
+            <source_model>KramKit\LayerNavigation\Model\Range\UnitPosition</source_model>
+        </field>
+        <field id="price_hide_zero_fraction" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Hide Zero Fraction in Price Range Labels</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        </field>
+    </group>
+</include>

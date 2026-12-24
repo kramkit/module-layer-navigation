@@ -1,0 +1,40 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Brand\Popup $block */
+/** @var \Magento\Framework\Escaper $escaper */
+if (!$block->enabled()) {
+    return;
+}
+$labelId = uniqid('kk-brand-popup-title-');
+[$width, $height] = $block->dimensions();
+?>
+<dialog class="kk-brand-popup" data-kk-brand-popup="<?= $escaper->escapeUrl($block->directoryUrl()) ?>"
+        aria-labelledby="<?= $escaper->escapeHtmlAttr($labelId) ?>"
+        data-kk-popup-logos="<?= (int) $block->showLogos() ?>" data-kk-popup-counts="<?= (int) $block->showCounts() ?>"
+        data-kk-popup-logo-width="<?= (int) $width ?>" data-kk-popup-logo-height="<?= (int) $height ?>"
+        data-kk-loading="<?= $escaper->escapeHtmlAttr(__('Loading brands…')) ?>"
+        data-kk-error="<?= $escaper->escapeHtmlAttr(__('Could not load brands.')) ?>"
+        data-kk-empty="<?= $escaper->escapeHtmlAttr(__('No matching brands.')) ?>">
+    <div class="kk-brand-popup__heading">
+        <div>
+            <h2 id="<?= $escaper->escapeHtmlAttr($labelId) ?>"><?= $escaper->escapeHtml(__('Brands')) ?></h2>
+            <a href="<?= $escaper->escapeUrl($block->directoryUrl()) ?>"><?= $escaper->escapeHtml(__('View brand directory')) ?></a>
+        </div>
+        <form method="dialog">
+            <button type="submit" autofocus><?= $escaper->escapeHtml(__('Close')) ?></button>
+        </form>
+    </div>
+    <div class="kk-brands__filters" data-kk-popup-filter hidden>
+        <label><span><?= $escaper->escapeHtml(__('Search brands')) ?></span>
+            <input type="search" data-kk-popup-search autocomplete="off">
+        </label>
+        <?php if ($block->showAlphabet()): ?>
+            <label><span><?= $escaper->escapeHtml(__('First letter')) ?></span>
+                <select data-kk-popup-letters data-kk-empty-letters="<?= (int) $block->showEmptyLetters() ?>">
+                    <option value=""><?= $escaper->escapeHtml(__('All')) ?></option>
+                </select>
+            </label>
+        <?php endif; ?>
+    </div>
+    <p data-kk-popup-status role="status"></p>
+    <ul class="kk-brands__items" data-kk-popup-items></ul>
+</dialog>

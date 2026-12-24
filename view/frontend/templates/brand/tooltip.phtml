@@ -1,0 +1,10 @@
+<?php if ($tooltip): ?>
+    <details class="kk-brand-tooltip">
+        <summary aria-label="<?= $escaper->escapeHtmlAttr(__('About %1', $brand['label'])) ?>">
+            <span aria-hidden="true">ⓘ</span>
+        </summary>
+        <p><?php foreach ($tooltip as $part): ?><?php if (isset($part['image'])): ?>
+            <img src="<?= $escaper->escapeUrl($part['image']) ?>" alt="<?= $escaper->escapeHtmlAttr($part['alt']) ?>"
+                 width="120" loading="lazy"><?php else: ?><?= $escaper->escapeHtml($part['text']) ?><?php endif; ?><?php endforeach; ?></p>
+    </details>
+<?php endif; ?>

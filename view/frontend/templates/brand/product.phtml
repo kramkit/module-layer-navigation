@@ -1,0 +1,44 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Brand\Product $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$brand = $block->brand();
+if (!$brand) {
+    return;
+}
+$related = $block->related();
+$tooltip = $block->tooltip($brand);
+$showLogo = $block->logoEnabled() && $brand['small_image'] !== '';
+$showTitle = $block->titleEnabled($showLogo);
+[$width, $height] = $block->logoDimensions();
+?>
+<?php if ($showLogo || $showTitle): ?>
+    <a class="kk-brand-logo" href="<?= $escaper->escapeUrl($brand['url']) ?>" aria-label="<?= $escaper->escapeHtmlAttr($brand['label']) ?>">
+        <?php if ($showLogo): ?>
+            <img src="<?= $escaper->escapeUrl($brand['small_image']) ?>" alt="<?= $escaper->escapeHtmlAttr($brand['small_alt']) ?>"
+                 width="<?= (int) $width ?>" height="<?= (int) $height ?>" loading="lazy">
+        <?php endif; ?>
+        <?php if ($showTitle): ?>
+            <span><?= $escaper->escapeHtml($brand['label']) ?></span>
+        <?php endif; ?>
+    </a>
+<?php endif; ?>
+<?php if ($block->descriptionEnabled() && $brand['short_description'] !== ''): ?>
+    <p class="kk-brand-summary"><?= $escaper->escapeHtml($brand['short_description']) ?></p>
+<?php endif; ?>
+<?php require __DIR__ . '/tooltip.phtml'; ?>
+<?php if ($related !== []): ?>
+    <?php $title = $block->relatedTitle($brand); ?>
+    <section class="kk-brand-related" aria-label="<?= $escaper->escapeHtmlAttr($title) ?>">
+        <h2><?= $escaper->escapeHtml($title) ?></h2>
+        <ul class="kk-brands__items">
+            <?php foreach ($related as $product): ?>
+                <li>
+                    <a class="kk-brands__tile" href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                        <img src="<?= $escaper->escapeUrl($block->image($product)) ?>" alt="" width="120" height="120" loading="lazy">
+                        <?= $escaper->escapeHtml($product->getName()) ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+<?php endif; ?>

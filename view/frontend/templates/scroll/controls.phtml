@@ -1,0 +1,39 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Scroll\Controls $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$config = $block->configuration();
+if ($config === []) {
+    return;
+}
+?>
+<div hidden data-kk-scroll
+     data-page-limit="<?= $escaper->escapeHtmlAttr($config['page_limit']) ?>"
+     data-automatic-limit="<?= $escaper->escapeHtmlAttr($config['automatic_limit']) ?>"
+     data-background="<?= $escaper->escapeHtmlAttr($config['background']) ?>"
+     data-text-color="<?= $escaper->escapeHtmlAttr($config['text_color']) ?>"
+     data-border-color="<?= $escaper->escapeHtmlAttr($config['border_color']) ?>"
+     data-list-selector="<?= $escaper->escapeHtmlAttr($config['list_selector']) ?>"
+     data-footer-selector="<?= $escaper->escapeHtmlAttr($config['footer_selector']) ?>"
+     data-loader="<?= $escaper->escapeHtmlAttr($config['loader']) ?>"
+     data-desktop="<?= $escaper->escapeHtmlAttr($config['desktop']) ?>"
+     data-mobile="<?= $escaper->escapeHtmlAttr($config['mobile']) ?>"
+     data-transition="<?= (int) $config['transition'] ?>"
+     data-markers="<?= (int) $config['markers'] ?>"
+     data-counter="<?= (int) $config['counter'] ?>"
+     data-appearance="<?= $escaper->escapeHtmlAttr($config['appearance']) ?>"
+     data-marker-style="<?= $escaper->escapeHtmlAttr($config['markerStyle']) ?>"
+     data-desktop-info="<?= $escaper->escapeHtmlAttr($config['desktopInfo']) ?>"
+     data-mobile-info="<?= $escaper->escapeHtmlAttr($config['mobileInfo']) ?>"
+     data-page-key="<?= $escaper->escapeHtmlAttr($config['key']) ?>"
+     data-page-size="<?= (int) $config['pageSize'] ?>"
+     data-total="<?= (int) $config['total'] ?>"
+     data-current="<?= (int) $config['current'] ?>"
+     data-last="<?= (int) $config['last'] ?>"
+     data-previous="<?= $escaper->escapeHtmlAttr($config['previous']) ?>"
+     data-next="<?= $escaper->escapeHtmlAttr($config['next']) ?>"
+     data-loading="<?= $escaper->escapeHtmlAttr(__('Loading products…')) ?>"
+     data-error="<?= $escaper->escapeHtmlAttr(__('Could not load products. Open the page instead.')) ?>"
+     data-open-page="<?= $escaper->escapeHtmlAttr(__('Open page')) ?>"
+     data-top="<?= $escaper->escapeHtmlAttr(__('Back to products')) ?>"
+     data-count="<?= $escaper->escapeHtmlAttr(__('Showing %1 of %2 products', '%1', '%2')) ?>"
+     data-page-label="<?= $escaper->escapeHtmlAttr(__('Page %1', '%1')) ?>"></div>

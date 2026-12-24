@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="friendly" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Friendly Filter URLs</label>
+        <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Friendly Filter URLs</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\FriendlyUrl\Backend</backend_model>
+        </field>
+        <field id="rules" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>URL Rules</label>
+            <frontend_model>KramKit\LayerNavigation\Block\Adminhtml\Policies</frontend_model>
+            <backend_model>KramKit\LayerNavigation\Model\FriendlyUrl\Backend</backend_model>
+            <comment>Options without an alias use their ID prefixed with o. An exclusion also applies to child paths within that section.</comment>
+        </field>
+        <field id="legacy" translate="label comment" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Legacy Filter Redirects</label>
+            <backend_model>KramKit\LayerNavigation\Model\FriendlyUrl\Backend</backend_model>
+            <comment>One permanent redirect per line, for example shoes/black.html =&gt; shoes.html/f/color~black.html. Use store-relative paths without a leading slash. Targets must be valid friendly filter URLs.</comment>
+        </field>
+    </group>
+</include>

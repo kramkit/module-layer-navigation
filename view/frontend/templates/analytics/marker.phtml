@@ -1,0 +1,15 @@
+<?php
+
+/** @var \KramKit\LayerNavigation\Block\Analytics\Marker $block */
+/** @var \Magento\Framework\Escaper $escaper */
+if (!$block->enabled()) {
+    return;
+}
+?>
+<div hidden data-kk-analytics="<?= $escaper->escapeUrl($block->endpoint()) ?>"
+     data-kk-sessions="<?= (int) $block->sessions() ?>"
+     data-kk-category="<?= (int) $block->categoryId() ?>"
+     data-kk-applied="<?= $escaper->escapeHtmlAttr($block->applied()) ?>"
+     data-kk-order-proof="<?= $escaper->escapeHtmlAttr($block->orderProof()) ?>"
+     data-kk-empty-result="<?= (int) $block->emptyResult() ?>"
+     data-kk-analytics-store="<?= $escaper->escapeHtmlAttr($block->storeCode()) ?>"></div>

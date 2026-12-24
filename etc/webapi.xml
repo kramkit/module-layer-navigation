@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/kramkit/navigation/:scope/:code/profiles" method="GET">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="getList"/>
+        <resources><resource ref="KramKit_LayerNavigation::profiles_read"/></resources>
+        <data><parameter name="resource" force="true">profiles</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/profiles/:key" method="GET">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="get"/>
+        <resources><resource ref="KramKit_LayerNavigation::profiles_read"/></resources>
+        <data><parameter name="resource" force="true">profiles</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/profiles" method="POST">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="create"/>
+        <resources><resource ref="KramKit_LayerNavigation::profiles_write"/></resources>
+        <data><parameter name="resource" force="true">profiles</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/profiles/:key" method="PUT">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="update"/>
+        <resources><resource ref="KramKit_LayerNavigation::profiles_write"/></resources>
+        <data><parameter name="resource" force="true">profiles</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/profiles/:key" method="DELETE">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="delete"/>
+        <resources><resource ref="KramKit_LayerNavigation::profiles_delete"/></resources>
+        <data><parameter name="resource" force="true">profiles</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/options" method="GET">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="getList"/>
+        <resources><resource ref="KramKit_LayerNavigation::options_read"/></resources>
+        <data><parameter name="resource" force="true">options</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/options/:key" method="GET">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="get"/>
+        <resources><resource ref="KramKit_LayerNavigation::options_read"/></resources>
+        <data><parameter name="resource" force="true">options</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/options" method="POST">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="create"/>
+        <resources><resource ref="KramKit_LayerNavigation::options_write"/></resources>
+        <data><parameter name="resource" force="true">options</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/options/:key" method="PUT">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="update"/>
+        <resources><resource ref="KramKit_LayerNavigation::options_write"/></resources>
+        <data><parameter name="resource" force="true">options</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/options/:key" method="DELETE">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="delete"/>
+        <resources><resource ref="KramKit_LayerNavigation::options_delete"/></resources>
+        <data><parameter name="resource" force="true">options</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/landings" method="GET">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="getList"/>
+        <resources><resource ref="KramKit_LayerNavigation::landings_read"/></resources>
+        <data><parameter name="resource" force="true">landings</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/landings/:key" method="GET">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="get"/>
+        <resources><resource ref="KramKit_LayerNavigation::landings_read"/></resources>
+        <data><parameter name="resource" force="true">landings</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/landings" method="POST">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="create"/>
+        <resources><resource ref="KramKit_LayerNavigation::landings_write"/></resources>
+        <data><parameter name="resource" force="true">landings</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/landings/:key" method="PUT">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="update"/>
+        <resources><resource ref="KramKit_LayerNavigation::landings_write"/></resources>
+        <data><parameter name="resource" force="true">landings</parameter></data>
+    </route>
+    <route url="/V1/kramkit/navigation/:scope/:code/landings/:key" method="DELETE">
+        <service class="KramKit\LayerNavigation\Api\ManagementInterface" method="delete"/>
+        <resources><resource ref="KramKit_LayerNavigation::landings_delete"/></resources>
+        <data><parameter name="resource" force="true">landings</parameter></data>
+    </route>
+</routes>

@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="kramkit_brand_directory" class="KramKit\LayerNavigation\Block\Brand\Directory">
+        <label translate="true">Brand Showcase</label>
+        <description translate="true">Display brands available in the current store.</description>
+        <parameters>
+            <parameter name="mode" xsi:type="select" visible="true" sort_order="10">
+                <label translate="true">Showcase Layout</label>
+                <options>
+                    <option name="list" value="list" selected="true"><label translate="true">Directory</label></option>
+                    <option name="slider" value="slider"><label translate="true">Logo Carousel</label></option>
+                </options>
+            </parameter>
+            <parameter name="columns" xsi:type="text" visible="true" sort_order="20">
+                <label translate="true">Visible Logos</label>
+                <value>4</value>
+            </parameter>
+            <parameter name="loop" xsi:type="select" visible="true" sort_order="40" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Return to the First Logo</label>
+            </parameter>
+            <parameter name="autoplay_seconds" xsi:type="text" visible="true" sort_order="30">
+                <label translate="true">Automatic Scroll Interval in Seconds (0 to Disable)</label>
+                <value>0</value>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="kramkit_brand_list" class="KramKit\LayerNavigation\Block\Brand\ListWidget">
+        <label translate="true">Searchable Brand Index</label>
+        <description translate="true">Display a searchable list of brands for the current store view.</description>
+        <parameters>
+            <parameter name="columns" xsi:type="text" visible="true" sort_order="50">
+                <label translate="true">Maximum Columns (0 for Automatic)</label>
+                <value>0</value>
+            </parameter>
+            <parameter name="logos" xsi:type="select" visible="true" sort_order="60">
+                <label translate="true">Show Logos</label>
+                <options>
+                    <option name="1" value="1" selected="true"><label translate="true">Yes</label></option>
+                    <option name="0" value="0"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+            <parameter name="image_width" xsi:type="text" visible="true" sort_order="70">
+                <label translate="true">Logo Width in Pixels</label>
+                <value>120</value>
+            </parameter>
+            <parameter name="image_height" xsi:type="text" visible="true" sort_order="80">
+                <label translate="true">Logo Height in Pixels</label>
+                <value>80</value>
+            </parameter>
+            <parameter name="search" xsi:type="select" visible="true" sort_order="10">
+                <label translate="true">Show Text Search</label>
+                <options>
+                    <option name="1" value="1" selected="true"><label translate="true">Yes</label></option>
+                    <option name="0" value="0"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+            <parameter name="alphabet" xsi:type="select" visible="true" sort_order="20">
+                <label translate="true">Find by Initial</label>
+                <options>
+                    <option name="1" value="1" selected="true"><label translate="true">Yes</label></option>
+                    <option name="0" value="0"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+            <parameter name="empty_letters" xsi:type="select" visible="true" sort_order="30">
+                <label translate="true">Show Unavailable Latin Letters</label>
+                <options>
+                    <option name="1" value="1"><label translate="true">Yes</label></option>
+                    <option name="0" value="0" selected="true"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+            <parameter name="counts" xsi:type="select" visible="true" sort_order="40">
+                <label translate="true">Counts Beside Brand Names</label>
+                <options>
+                    <option name="1" value="1" selected="true"><label translate="true">Yes</label></option>
+                    <option name="0" value="0"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="kramkit_brand_slider" class="KramKit\LayerNavigation\Block\Brand\SliderWidget">
+        <label translate="true">Brand Logo Carousel</label>
+        <description translate="true">Show the logos selected in Brand Profiles for this store view.</description>
+        <parameters>
+            <parameter name="columns" xsi:type="text" visible="true" sort_order="40">
+                <label translate="true">Maximum Visible Logos</label>
+                <value>4</value>
+            </parameter>
+            <parameter name="sort" xsi:type="select" visible="true" sort_order="20">
+                <label translate="true">Order Brands By</label>
+                <options>
+                    <option name="position" value="position" selected="true"><label translate="true">Position</label></option>
+                    <option name="name" value="name"><label translate="true">Name</label></option>
+                </options>
+            </parameter>
+            <parameter name="width" xsi:type="text" visible="true" sort_order="50">
+                <label translate="true">Carousel Width in Pixels (0 for Automatic)</label>
+                <value>0</value>
+            </parameter>
+            <parameter name="title" xsi:type="text" visible="true" sort_order="10">
+                <label translate="true">Title</label>
+            </parameter>
+            <parameter name="background" xsi:type="text" visible="true" sort_order="140">
+                <label translate="true">Background Color (#RRGGBB)</label>
+            </parameter>
+            <parameter name="color" xsi:type="text" visible="true" sort_order="130">
+                <label translate="true">Text Color (#RRGGBB)</label>
+            </parameter>
+            <parameter name="image_width" xsi:type="text" visible="true" sort_order="60">
+                <label translate="true">Logo Width in Pixels</label>
+                <value>120</value>
+            </parameter>
+            <parameter name="image_height" xsi:type="text" visible="true" sort_order="70">
+                <label translate="true">Logo Height in Pixels</label>
+                <value>80</value>
+            </parameter>
+            <parameter name="labels" xsi:type="select" visible="true" sort_order="30">
+                <label translate="true">Show Brand Names</label>
+                <options>
+                    <option name="1" value="1" selected="true"><label translate="true">Yes</label></option>
+                    <option name="0" value="0"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+            <parameter name="arrows" xsi:type="select" visible="true" sort_order="80">
+                <label translate="true">Show Navigation Arrows</label>
+                <options>
+                    <option name="1" value="1" selected="true"><label translate="true">Yes</label></option>
+                    <option name="0" value="0"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+            <parameter name="pagination" xsi:type="select" visible="true" sort_order="100">
+                <label translate="true">Show Page Indicator</label>
+                <options>
+                    <option name="1" value="1" selected="true"><label translate="true">Yes</label></option>
+                    <option name="0" value="0"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+            <parameter name="drag" xsi:type="select" visible="true" sort_order="90">
+                <label translate="true">Enable Mouse Dragging</label>
+                <options>
+                    <option name="1" value="1"><label translate="true">Yes</label></option>
+                    <option name="0" value="0" selected="true"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+            <parameter name="loop" xsi:type="select" visible="true" sort_order="120">
+                <label translate="true">Return to the First Logo</label>
+                <options>
+                    <option name="1" value="1"><label translate="true">Yes</label></option>
+                    <option name="0" value="0" selected="true"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+            <parameter name="autoplay_seconds" xsi:type="text" visible="true" sort_order="110">
+                <label translate="true">Automatic Scroll Interval in Seconds (0 to Disable)</label>
+                <value>0</value>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

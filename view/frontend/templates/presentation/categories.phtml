@@ -1,0 +1,106 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Presentation\Categories $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$sections = $block->sections();
+$settings = $block->settings();
+$scope = $sections['scope'] ?? null;
+$multi = $scope !== null && $settings->categoryMode() === 'multi';
+$display = $settings->categoryDisplay();
+$counted = array_fill_keys($scope?->counted ?? [], true);
+$renderTree = static function (array $nodes) use (&$renderTree, $sections, $escaper, $block, $multi, $scope, $counted, $display): void {
+    ?>
+    <ul class="kk-category-tree__list">
+        <?php foreach ($nodes as $node): ?>
+            <?php
+            $selected = $multi && in_array($node['id'], $scope->selected, true);
+            $toggle = $multi ? $scope->toggle($node['id']) : null;
+            $href = !$multi ? $node['href'] : ($toggle !== null ? $block->selectionUrl($toggle) : '');
+            $accessibleLabel = $selected ? __('Remove %1 from the category filter', $node['label'])
+                : __('Filter by %1', $node['label']);
+            $count = $scope?->counts[$node['id']] ?? null;
+            ?>
+            <li class="kk-category-tree__item">
+                <?php if ($href !== ''): ?>
+                    <a href="<?= $escaper->escapeUrl($href) ?>" class="kk-category-tree__link"
+                       <?php if ($multi): ?>aria-label="<?= $escaper->escapeHtmlAttr($accessibleLabel) ?>"
+                           rel="nofollow" data-kk-category-selected="<?= (int) $selected ?>"<?php endif; ?>
+                       <?= !$multi && $node['id'] === $sections['current'] ? 'aria-current="page"' : '' ?>>
+                <?php else: ?>
+                    <span class="kk-category-tree__link" aria-disabled="true">
+                <?php endif; ?>
+                    <?php if ($node['image'] !== ''): ?>
+                        <img src="<?= $escaper->escapeUrl($node['image']) ?>" width="28" height="28" loading="lazy" alt="">
+                    <?php endif; ?>
+                    <?= $escaper->escapeHtml($node['label']) ?>
+                    <?php if (isset($counted[$node['id']])): ?>
+                        <span data-kk-category-count="<?= (int) $node['id'] ?>" <?= $count === null ? 'hidden' : '' ?>>
+                            <?= $count === null ? '' : '(' . (int) $count . ')' ?>
+                        </span>
+                    <?php endif; ?>
+                <?php if ($href !== ''): ?></a><?php else: ?></span><?php endif; ?>
+                <?php if ($node['children'] !== []): ?>
+                    <?php $currentBranch = in_array($node['id'], $sections['path'], true); ?>
+                    <details class="kk-category-tree__branch"
+                        <?= $currentBranch ? 'data-kk-current-branch' : '' ?> <?= $currentBranch && $display === 'fold' ? 'open' : '' ?>>
+                        <summary><?= $escaper->escapeHtml(__('Subcategories of %1', $node['label'])) ?></summary>
+                        <?php $renderTree($node['children']); ?>
+                    </details>
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <?php
+};
+?>
+<?php if ($sections['tree'] !== []): ?>
+    <nav class="kk-category-tree" data-kk-category-tree="<?= $escaper->escapeHtmlAttr($display) ?>"
+         aria-label="<?= $escaper->escapeHtmlAttr(__('Category tree')) ?>">
+        <details open>
+            <summary><?= $escaper->escapeHtml(__('Categories')) ?></summary>
+            <?php if ($multi && $scope->selected !== []): ?>
+                <a href="<?= $escaper->escapeUrl($block->selectionUrl([])) ?>" rel="nofollow" data-kk-clear-categories>
+                    <?= $escaper->escapeHtml(__('Clear category filters')) ?>
+                </a>
+            <?php endif; ?>
+            <?php if ($scope?->limited): ?>
+                <p><?= $escaper->escapeHtml(__('Counts are shown for the first %1 categories.', count($scope->counted))) ?></p>
+            <?php endif; ?>
+            <?php $renderTree($sections['tree']); ?>
+        </details>
+    </nav>
+<?php endif; ?>
+<?php if ($sections['links'] !== []): ?>
+    <?php
+    $images = $sections['view'] === 'images';
+    $imageSize = $settings->imageSize();
+    $pageSize = $settings->pageSize();
+    $carousel = $settings->flag('category_links/carousel') && count($sections['links']) > $pageSize;
+    ?>
+    <nav class="kk-category-links" aria-label="<?= $escaper->escapeHtmlAttr(__('Child categories')) ?>"
+         <?php if ($carousel): ?>data-kk-category-carousel data-kk-page-size="<?= $pageSize ?>"
+             data-kk-loop="<?= (int) $settings->flag('category_links/loop') ?>"<?php endif; ?>>
+        <h2><?= $escaper->escapeHtml(__('Child categories')) ?></h2>
+        <?php if ($carousel): ?>
+            <div class="kk-category-links__controls" data-kk-carousel-controls hidden>
+                <button type="button" data-kk-carousel-step="-1" aria-label="<?= $escaper->escapeHtmlAttr(__('Previous categories')) ?>">‹</button>
+                <button type="button" data-kk-carousel-step="1" aria-label="<?= $escaper->escapeHtmlAttr(__('Next categories')) ?>">›</button>
+            </div>
+        <?php endif; ?>
+        <ul class="kk-category-links__items" data-kk-carousel-items>
+            <?php foreach ($sections['links'] as $node): ?>
+                <li>
+                    <a href="<?= $escaper->escapeUrl($node['href']) ?>"
+                       aria-label="<?= $escaper->escapeHtmlAttr($node['label']) ?>">
+                        <?php if ($images && $node['image'] !== ''): ?>
+                            <img src="<?= $escaper->escapeUrl($node['image']) ?>"
+                                 width="<?= $imageSize ?>" height="<?= $imageSize ?>" alt="" loading="lazy">
+                        <?php endif; ?>
+                        <?php if (!$images || $settings->showCategoryLabels() || $node['image'] === ''): ?>
+                            <span><?= $escaper->escapeHtml($node['label']) ?></span>
+                        <?php endif; ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </nav>
+<?php endif; ?>

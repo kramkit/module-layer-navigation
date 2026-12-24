@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="elasticsearch5FieldProvider" type="Magento\Elasticsearch\Model\Adapter\FieldMapper\Product\CompositeFieldProvider">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="kramkit_variants" xsi:type="object">KramKit\LayerNavigation\Model\Variant\Mapping</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="additionalFieldsProviderForElasticsearch" type="Magento\AdvancedSearch\Model\Adapter\DataMapper\AdditionalFieldsProvider">
+        <arguments>
+            <argument name="fieldsProviders" xsi:type="array">
+                <item name="kramkit_catalog" xsi:type="object">KramKit\LayerNavigation\Model\Special\Index</item>
+                <item name="kramkit_variants" xsi:type="object">KramKit\LayerNavigation\Model\Variant\IndexData</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\CatalogSearch\Model\Indexer\Fulltext">
+        <plugin name="kramkit_purge_after_index" type="KramKit\LayerNavigation\Plugin\Search\Refresh" sortOrder="0"/>
+    </type>
+    <type name="Magento\CacheInvalidate\Model\PurgeCache">
+        <plugin name="kramkit_listing_purge_result" type="KramKit\LayerNavigation\Model\Cache\ListingPurge"/>
+    </type>
+    <type name="Magento\Review\Model\ResourceModel\Review">
+        <plugin name="kramkit_review_index" type="KramKit\LayerNavigation\Plugin\Search\Reviews" sortOrder="0"/>
+    </type>
+    <preference for="KramKit\LayerNavigation\Api\ManagementInterface" type="KramKit\LayerNavigation\Model\Management\Management"/>
+    <preference for="KramKit\LayerNavigation\Api\Data\RecordInterface" type="KramKit\LayerNavigation\Model\Management\Record"/>
+    <preference for="KramKit\LayerNavigation\Api\Data\RecordSearchResultsInterface" type="KramKit\LayerNavigation\Model\Management\SearchResults"/>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="kramkit_navigation_export" xsi:type="object">KramKit\LayerNavigation\Console\Export</item>
+                <item name="kramkit_navigation_import" xsi:type="object">KramKit\LayerNavigation\Console\Import</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Sitemap\Model\ItemProvider\Composite">
+        <arguments>
+            <argument name="itemProviders" xsi:type="array">
+                <item name="kramkit_brands" xsi:type="object">KramKit\LayerNavigation\Model\Brand\Sitemap</item>
+                <item name="kramkit_landings" xsi:type="object">KramKit\LayerNavigation\Model\Content\Sitemap</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Search\Api\SearchInterface">
+        <plugin name="kramkit_variant_context" type="KramKit\LayerNavigation\Plugin\Search\VariantQueries" sortOrder="10"/>
+    </type>
+    <type name="Magento\OpenSearch\SearchAdapter\Mapper">
+        <plugin name="kramkit_variant_query" type="KramKit\LayerNavigation\Plugin\Search\VariantQueries"/>
+    </type>
+    <type name="Magento\Elasticsearch\SearchAdapter\Aggregation\Builder">
+        <plugin name="kramkit_variant_buckets" type="KramKit\LayerNavigation\Plugin\Search\VariantQueries"/>
+    </type>
+    <type name="KramKit\LayerNavigation\Model\Facet\FacetCounts">
+        <arguments>
+            <argument name="search" xsi:type="object">Magento\Search\Api\SearchInterface\Proxy</argument>
+        </arguments>
+    </type>
+</config>

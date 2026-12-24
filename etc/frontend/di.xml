@@ -1,0 +1,158 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\CatalogSearch\Model\Layer\Filter\Attribute">
+        <plugin name="kramkit_attribute_multiselect" type="KramKit\LayerNavigation\Plugin\Facet\AttributeFilter"/>
+    </type>
+    <type name="Magento\CatalogSearch\Model\ResourceModel\Fulltext\Collection">
+        <plugin name="kramkit_excluded_facet_counts" type="KramKit\LayerNavigation\Plugin\Facet\Collection"/>
+    </type>
+    <type name="Magento\Framework\Search\Request\Config">
+        <plugin name="kramkit_count_bucket" type="KramKit\LayerNavigation\Plugin\Facet\RequestConfig"/>
+        <plugin name="kramkit_group_bucket" type="KramKit\LayerNavigation\Plugin\Group\SearchCounts" sortOrder="100"/>
+    </type>
+    <type name="Magento\Search\Api\SearchInterface">
+        <plugin name="kramkit_multiselect_search_criteria" type="KramKit\LayerNavigation\Plugin\Facet\SearchCriteria"
+                sortOrder="-100"/>
+        <!-- Remember normalized criteria before the category plugin extracts the indexed tree selection. -->
+        <plugin name="kramkit_group_search" type="KramKit\LayerNavigation\Plugin\Group\SearchCounts" sortOrder="-95"/>
+        <plugin name="kramkit_categories_search" type="KramKit\LayerNavigation\Plugin\Presentation\CategoryQuery" sortOrder="-90"/>
+        <plugin name="kramkit_brand_order" type="KramKit\LayerNavigation\Plugin\Brand\IndexedOrder" sortOrder="-80"/>
+    </type>
+    <type name="Magento\Catalog\Model\Layer\Filter\Item">
+        <plugin name="kramkit_multiselect_item_url" type="KramKit\LayerNavigation\Plugin\Facet\ItemUrl"/>
+        <plugin name="kramkit_friendly_item" type="KramKit\LayerNavigation\Plugin\FriendlyUrl\Links" sortOrder="-200"/>
+    </type>
+    <type name="Magento\LayeredNavigation\Block\Navigation\State">
+        <plugin name="kramkit_active_filters" type="KramKit\LayerNavigation\Model\Profile\ActiveFilters"/>
+        <plugin name="kramkit_multiselect_clear_url" type="KramKit\LayerNavigation\Plugin\Facet\ClearUrl"/>
+        <plugin name="kramkit_friendly_state" type="KramKit\LayerNavigation\Plugin\FriendlyUrl\StateLinks" sortOrder="-200"/>
+        <plugin name="kramkit_brand_active" type="KramKit\LayerNavigation\Plugin\Brand\FixedFilter" sortOrder="0"/>
+    </type>
+    <type name="Magento\LayeredNavigation\Block\Navigation\FilterRenderer">
+        <plugin name="kramkit_navigation_render_options" type="KramKit\LayerNavigation\Plugin\RenderOptions"
+                sortOrder="-100"/>
+        <plugin name="kramkit_range_renderer" type="KramKit\LayerNavigation\Plugin\Range\Render" sortOrder="-90"/>
+    </type>
+    <type name="Magento\LayeredNavigation\Block\Navigation">
+        <plugin name="kramkit_profile_visibility" type="KramKit\LayerNavigation\Model\Profile\NavigationFilters"/>
+        <plugin name="kramkit_brand_filters" type="KramKit\LayerNavigation\Plugin\Brand\FixedFilter" sortOrder="0"/>
+    </type>
+    <type name="Magento\OpenSearch\SearchAdapter\Adapter">
+        <plugin name="kramkit_aggregation_pit_scope" type="KramKit\LayerNavigation\Plugin\Search\AggregationScope"
+                sortOrder="-1000"/>
+    </type>
+    <type name="Magento\OpenSearch\Model\SearchClient">
+        <plugin name="kramkit_aggregation_pit_close" type="KramKit\LayerNavigation\Plugin\Search\AggregationPointInTime"
+                sortOrder="-1000"/>
+    </type>
+    <type name="Magento\OpenSearch\SearchAdapter\Mapper">
+        <plugin name="kramkit_categories_query" type="KramKit\LayerNavigation\Plugin\Presentation\CategoryQuery" sortOrder="100"/>
+        <plugin name="kramkit_group_count" type="KramKit\LayerNavigation\Plugin\Group\SearchCounts" sortOrder="110"/>
+        <plugin name="kramkit_brand_rank" type="KramKit\LayerNavigation\Plugin\Brand\IndexedOrder" sortOrder="200"/>
+    </type>
+    <type name="Magento\Elasticsearch\SearchAdapter\Aggregation\Builder">
+        <plugin name="kramkit_categories_counts" type="KramKit\LayerNavigation\Plugin\Presentation\CategoryQuery" sortOrder="100"/>
+    </type>
+    <type name="Magento\Framework\App\RouterList">
+        <arguments>
+            <argument name="routerList" xsi:type="array">
+                <item name="kramkit_friendly" xsi:type="array">
+                    <item name="class" xsi:type="string">KramKit\LayerNavigation\Model\FriendlyUrl\Router</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">70</item>
+                </item>
+                <item name="kramkit_brands" xsi:type="array">
+                    <item name="class" xsi:type="string">KramKit\LayerNavigation\Model\Brand\Router</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">25</item>
+                </item>
+                <item name="kramkit_all_products" xsi:type="array">
+                    <item name="class" xsi:type="string">KramKit\LayerNavigation\Model\AllProducts\Router</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">75</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Catalog\Helper\Data">
+        <plugin name="kramkit_all_products_breadcrumb" type="KramKit\LayerNavigation\Model\AllProducts\CategoryView"/>
+        <plugin name="kramkit_brand_breadcrumbs" type="KramKit\LayerNavigation\Observer\Brand\CategoryView" sortOrder="0"/>
+    </type>
+    <type name="Magento\Catalog\Model\ResourceModel\Category">
+        <plugin name="kramkit_all_products_root" type="KramKit\LayerNavigation\Model\AllProducts\CategoryView"/>
+        <plugin name="kramkit_brand_root" type="KramKit\LayerNavigation\Observer\Brand\CategoryView" sortOrder="0"/>
+    </type>
+    <type name="Magento\Catalog\Model\Layer\FilterList">
+        <plugin name="kramkit_special_filters" type="KramKit\LayerNavigation\Model\Special\AppendFilters"/>
+    </type>
+    <type name="Magento\CatalogSearch\Model\Layer\Filter\Price">
+        <plugin name="kramkit_range_price" type="KramKit\LayerNavigation\Plugin\Range\Price" sortOrder="0"/>
+    </type>
+    <type name="Magento\CatalogSearch\Model\Layer\Filter\Decimal">
+        <plugin name="kramkit_range_decimal" type="KramKit\LayerNavigation\Plugin\Range\Decimal" sortOrder="0"/>
+    </type>
+    <type name="Magento\Theme\Block\Html\Pager">
+        <plugin name="kramkit_friendly_pager" type="KramKit\LayerNavigation\Plugin\FriendlyUrl\PagerLinks" sortOrder="-200"/>
+    </type>
+    <type name="Magento\UrlRewrite\Model\StoreSwitcher\RewriteUrl">
+        <plugin name="kramkit_friendly_switch" type="KramKit\LayerNavigation\Plugin\FriendlyUrl\StoreSwitch" sortOrder="0"/>
+    </type>
+    <type name="Magento\Framework\View\Result\Page">
+        <!-- Finish the JSON conversion and set no-store before the page cache processes the response. -->
+        <plugin name="kramkit_listing_response" type="KramKit\LayerNavigation\Plugin\ListingResponse" sortOrder="100"/>
+        <plugin name="kramkit_navigation_listing_relations"
+                type="KramKit\LayerNavigation\Plugin\Content\ListingRelations" sortOrder="200"/>
+    </type>
+    <type name="KramKit\LayerNavigation\Model\Group\Counts">
+        <arguments>
+            <argument name="search" xsi:type="object">Magento\Search\Api\SearchInterface\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Hyva\Theme\Service\Navigation">
+        <plugin name="kramkit_brand_menu" type="KramKit\LayerNavigation\Observer\Brand\Menu" sortOrder="0"/>
+    </type>
+    <type name="Magento\Catalog\Block\Product\AbstractProduct">
+        <plugin name="kramkit_brand_logo" type="KramKit\LayerNavigation\Plugin\Brand\ProductLogo" sortOrder="0"/>
+    </type>
+    <type name="KramKit\LayerNavigation\Model\Facet\ListingUrl">
+        <arguments>
+            <argument name="transport" xsi:type="object">KramKit\LayerNavigation\Model\FriendlyUrl\Transport</argument>
+        </arguments>
+    </type>
+    <type name="KramKit\LayerNavigation\Model\Options">
+        <arguments>
+            <argument name="groups" xsi:type="object">KramKit\LayerNavigation\Model\Group\Rows</argument>
+            <argument name="links" xsi:type="object">KramKit\LayerNavigation\Model\Content\LinkPolicy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Catalog\Controller\Category\View">
+        <plugin name="kramkit_brand_verify" type="KramKit\LayerNavigation\Plugin\Brand\VerifyLanding" sortOrder="0"/>
+    </type>
+    <type name="Magento\Swatches\Block\Product\Renderer\Listing\Configurable">
+        <plugin name="kramkit_variant_card" type="KramKit\LayerNavigation\Plugin\VariantCard" sortOrder="0"/>
+    </type>
+    <type name="Magento\Catalog\Block\Product\ProductList\Toolbar">
+        <plugin name="kramkit_brand_sort" type="KramKit\LayerNavigation\Plugin\Brand\Toolbar" sortOrder="0"/>
+    </type>
+    <type name="Magento\Catalog\Model\Layer">
+        <plugin name="kramkit_categories_layer" type="KramKit\LayerNavigation\Plugin\Presentation\CategoryQuery" sortOrder="10"/>
+    </type>
+    <type name="Magento\Framework\View\Page\Title">
+        <plugin name="kramkit_navigation_listing_title"
+                type="KramKit\LayerNavigation\Plugin\Content\ListingRelations" sortOrder="200"/>
+    </type>
+    <type name="Magento\Framework\View\Page\Config">
+        <plugin name="kramkit_navigation_listing_robots"
+                type="KramKit\LayerNavigation\Plugin\Content\ListingRelations" sortOrder="200"/>
+    </type>
+    <type name="Magento\Framework\App\PageCache\Kernel">
+        <plugin name="kramkit_listing_cache_policies" type="KramKit\LayerNavigation\Plugin\Content\CachedPolicies"/>
+    </type>
+    <type name="Magento\PageCache\Model\Cache\Type">
+        <plugin name="kramkit_listing_cache_data" type="KramKit\LayerNavigation\Plugin\Content\CachePolicyData"/>
+    </type>
+    <type name="Magento\Csp\Helper\InlineUtil">
+        <plugin name="kramkit_listing_script" type="KramKit\LayerNavigation\Plugin\Content\ListingScript"/>
+    </type>
+</config>

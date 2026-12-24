@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "category", "query": {}, "total": 1000000, "active": {},
+      "facets": {"kk_tone": {"4": 100001, "5": 100001, "6": 100000, "13": 99999}, "kk_fit": {"14": 550003, "15": 449997}}
+    },
+    {
+      "id": "amber", "query": {"kk_tone": "4", "product_list_order": "name", "product_list_dir": "asc"},
+      "total": 100001, "active": {"kk_tone": ["4"]},
+      "facets": {"kk_fit": {"14": 50001, "15": 50000}},
+      "products": [
+        {"name": "KramKit Trail Amber Narrow", "sku": "kk-fixture-trail-amber-narrow", "price": "15.00"},
+        {"name": "Trail Series 000000", "sku": "trail-lab-000000", "price": "10.00"}
+      ]
+    },
+    {
+      "id": "wide", "query": {"kk_fit": "15"}, "total": 449997, "active": {"kk_fit": ["15"]},
+      "facets": {"kk_tone": {"4": 50000, "5": 50000, "7": 50000}}
+    },
+    {
+      "id": "selection", "query": {"kk_tone": "4,5", "kk_fit": "15"}, "total": 100000,
+      "active": {"kk_tone": ["4","5"], "kk_fit": ["15"]},
+      "facets": {"kk_tone": {"4": 50000, "5": 50000}, "kk_fit": {"14": 100002, "15": 100000}}
+    },
+    {
+      "id": "empty", "query": {"kk_tone": "6", "kk_fit": "15"}, "total": 0,
+      "active": {"kk_tone": ["6"], "kk_fit": ["15"]},
+      "facets": {"kk_tone": {"4": 50000}, "kk_fit": {"14": 100000}}
+    },
+    {
+      "id": "recovered", "query": {"kk_tone": "4,6", "kk_fit": "15"}, "total": 50000,
+      "active": {"kk_tone": ["4","6"], "kk_fit": ["15"]},
+      "facets": {"kk_fit": {"14": 150001, "15": 50000}}
+    }
+  ]
+}

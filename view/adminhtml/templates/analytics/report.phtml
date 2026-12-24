@@ -1,0 +1,178 @@
+<?php
+
+/** @var \KramKit\LayerNavigation\Block\Adminhtml\Analytics\Report $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$report = $block->report();
+$storeId = $block->selectedStore();
+$canApply = $block->canApply();
+?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>" method="get">
+    <fieldset class="admin__fieldset">
+        <label for="kk-usage-store"><?= $escaper->escapeHtml(__('Store View')) ?></label>
+        <select id="kk-usage-store" name="store_id">
+            <?php foreach ($block->stores() as $store): ?>
+                <option value="<?= (int) $store->getId() ?>" <?= (int) $store->getId() === $storeId ? 'selected' : '' ?>>
+                    <?= $escaper->escapeHtml($store->getName() . ' (' . $store->getCode() . ')') ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+        <label for="kk-usage-category"><?= $escaper->escapeHtml(__('Category ID (0 for all listings)')) ?></label>
+        <input id="kk-usage-category" name="category_id" type="number" min="0" step="1"
+               value="<?= max(0, $block->selectedCategory()) ?>">
+        <label for="kk-usage-from"><?= $escaper->escapeHtml(__('From (UTC)')) ?></label>
+        <input id="kk-usage-from" name="from" type="date"
+               value="<?= $escaper->escapeHtmlAttr($report['from'] ?? '') ?>">
+        <label for="kk-usage-to"><?= $escaper->escapeHtml(__('To (UTC)')) ?></label>
+        <input id="kk-usage-to" name="to" type="date" value="<?= $escaper->escapeHtmlAttr($report['to'] ?? '') ?>">
+        <button type="submit" class="action-default"><?= $escaper->escapeHtml(__('Update Report')) ?></button>
+    </fieldset>
+</form>
+<?php if (isset($report['error'])): ?>
+    <div class="message message-error"><?= $escaper->escapeHtml($report['error']) ?></div>
+    <?php return; ?>
+<?php endif; ?>
+<p><?= $escaper->escapeHtml(
+    __('Uses count newly applied select and multiselect options. Range, boolean, and category filters are excluded.')
+) ?></p>
+<p><?= $escaper->escapeHtml(__('Retention: %1 UTC days.', $report['retention'])) ?>
+    <?php if (!$report['enabled']): ?>
+        <?= $escaper->escapeHtml(__('Collection is disabled for this store view.')) ?>
+    <?php endif; ?>
+</p>
+<?php if (isset($report['sessions'])): ?>
+    <p><?= $escaper->escapeHtml(__('Filter sessions today (UTC): %1', (int) $report['sessions'])) ?></p>
+<?php endif; ?>
+<h2><?= $escaper->escapeHtml(__('Empty filter results by attribute')) ?></h2>
+<?php if ($report['empty_results']): ?>
+    <p><?= $escaper->escapeHtml(__('Each empty result counts once for each selected attribute. Website totals combine its store views.')) ?></p>
+    <table class="data-grid">
+        <thead>
+            <tr>
+                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Attribute')) ?></th>
+                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Store View')) ?></th>
+                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Website')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($report['empty_results'] as $row): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($row['label'] . ' (' . $row['code'] . ')') ?></td>
+                    <td><?= (int) $row['store_uses'] ?></td>
+                    <td><?= (int) $row['website_uses'] ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php else: ?>
+    <p><?= $escaper->escapeHtml(__('No empty filter results were recorded for this period.')) ?></p>
+<?php endif; ?>
+<?php if (!$report['groups'] && !$report['sets']): ?>
+    <p><?= $escaper->escapeHtml(__('No filter uses were recorded for this period.')) ?></p>
+    <?php return; ?>
+<?php endif; ?>
+<?php if ($canApply): ?>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('*/*/preview')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="store_id" value="<?= $storeId ?>">
+    <input type="hidden" name="category_id" value="<?= (int) $report['category'] ?>">
+    <input type="hidden" name="from" value="<?= $escaper->escapeHtmlAttr($report['from']) ?>">
+    <input type="hidden" name="to" value="<?= $escaper->escapeHtmlAttr($report['to']) ?>">
+    <p><?= $escaper->escapeHtml(__('Select at least two filter blocks in a panel or two options within an attribute to preview their storefront order.')) ?></p>
+<?php endif; ?>
+<?php if ($report['groups']): ?>
+<h2><?= $escaper->escapeHtml(__('Filter blocks by usage')) ?></h2>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Attribute')) ?></th>
+            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Uses')) ?></th>
+            <?php if ($canApply): ?>
+                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Sidebar')) ?></th>
+                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Above products')) ?></th>
+            <?php endif; ?>
+        </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($report['groups'] as $id => $group): ?>
+        <tr>
+            <td><?= $escaper->escapeHtml($group['label'] . ' (' . $group['code'] . ')') ?></td>
+            <td><?= (int) $group['uses'] ?></td>
+            <?php if ($canApply): ?>
+                <?php foreach (['sidebar' => __('Sidebar'), 'top' => __('Above products')] as $panel => $label): ?>
+                    <td>
+                        <?php if (isset($group['panels'][$panel])): ?>
+                            <input type="checkbox" name="blocks[<?= $escaper->escapeHtmlAttr($panel) ?>][]"
+                                   value="<?= (int) $id ?>"
+                                   aria-label="<?= $escaper->escapeHtmlAttr(__('%1 in %2', $group['label'], $label)) ?>">
+                        <?php else: ?>
+                            <span aria-label="<?= $escaper->escapeHtmlAttr(__('Unavailable in this panel')) ?>">—</span>
+                        <?php endif; ?>
+                    </td>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+<h2><?= $escaper->escapeHtml(__('Options by usage')) ?></h2>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php if ($canApply): ?>
+                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Select')) ?></th>
+            <?php endif; ?>
+            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Attribute')) ?></th>
+            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Option')) ?></th>
+            <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Uses')) ?></th>
+        </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($report['groups'] as $id => $group): ?>
+        <?php foreach ($group['options'] as $option => $row): ?>
+            <tr>
+                <?php if ($canApply): ?>
+                    <td>
+                        <input type="checkbox" name="options[<?= (int) $id ?>][]" value="<?= (int) $option ?>"
+                               aria-label="<?= $escaper->escapeHtmlAttr($group['label'] . ' ' . $row['label']) ?>">
+                    </td>
+                <?php endif; ?>
+                <td><?= $escaper->escapeHtml($group['label'] . ' (' . $group['code'] . ')') ?></td>
+                <td><?= $escaper->escapeHtml($row['label']) ?></td>
+                <td><?= (int) $row['uses'] ?></td>
+            </tr>
+        <?php endforeach; ?>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+<?php endif; ?>
+<?php if ($canApply): ?>
+    <?php if ($report['groups']): ?>
+        <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Preview Filter Order')) ?></button>
+    <?php endif; ?>
+    </form>
+<?php endif; ?>
+<?php if ($report['sets']): ?>
+    <h2><?= $escaper->escapeHtml(__('Recorded selections')) ?></h2>
+    <table class="data-grid">
+        <thead>
+            <tr>
+                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Selected options')) ?></th>
+                <th class="data-grid-th" scope="col"><?= $escaper->escapeHtml(__('Uses')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($report['sets'] as $set): ?>
+                <tr>
+                    <td>
+                        <ul>
+                            <?php foreach ($set['options'] as $choice): ?>
+                                <li><?= $escaper->escapeHtml($choice['attribute'] . ' — ' . $choice['option']) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </td>
+                    <td><?= (int) $set['uses'] ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>

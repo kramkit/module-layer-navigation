@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="kramkit" translate="label" sortOrder="510">
+            <label>KramKit</label>
+        </tab>
+        <section id="kramkit_navigation" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>KramKit Improved Layered Navigation</label>
+            <tab>kramkit</tab>
+            <resource>KramKit_LayerNavigation::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Attribute Filters</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable KramKit Navigation</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+                    <comment>Enhance filterable product options on category and search pages.</comment>
+                </field>
+                <field id="multi_mode" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Multiple Selection</label>
+                    <source_model>KramKit\LayerNavigation\Model\Source\MultiMode</source_model>
+                    <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+                    <comment>Match any chosen value within an attribute and combine attributes with AND.</comment>
+                </field>
+                <field id="multi_attributes" translate="label" type="multiselect" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Attributes with Multiple Selection</label>
+                    <source_model>KramKit\LayerNavigation\Model\Source\Attributes</source_model>
+                    <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends><field id="multi_mode">selected</field></depends>
+                </field>
+                <field id="search_threshold" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Minimum Options for Search</label>
+                    <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Enter 0 to hide the search field.</comment>
+                </field>
+                <field id="visible_limit" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Initially Visible Options</label>
+                    <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Selected options remain visible. Enter 0 to show all options.</comment>
+                </field>
+                <field id="show_counts" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product Counts</label>
+                    <source_model>KramKit\LayerNavigation\Model\Source\Counts</source_model>
+                    <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+                </field>
+                <field id="swatches" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Swatches with Labels</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+                </field>
+                <field id="sort" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Option Ranking</label>
+                    <source_model>KramKit\LayerNavigation\Model\Source\Sort</source_model>
+                    <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+                </field>
+            </group>
+            <group id="profiles" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Filter Layout Editor</label>
+                <field id="attributes" translate="label comment" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Filters by Panel</label>
+                    <frontend_model>KramKit\LayerNavigation\Block\Adminhtml\Profiles</frontend_model>
+                    <backend_model>KramKit\LayerNavigation\Model\Profile\Backend</backend_model>
+                    <comment>Use Save Config to apply the panels and filter settings at this configuration scope.</comment>
+                </field>
+                <field id="show_help" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Filter Help</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>KramKit\LayerNavigation\Model\Profile\Backend</backend_model>
+                </field>
+                <field id="list_size" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Scrollable Option List Height</label>
+                    <source_model>KramKit\LayerNavigation\Model\Profile\ListSize</source_model>
+                    <backend_model>KramKit\LayerNavigation\Model\Profile\Backend</backend_model>
+                </field>
+                <field id="state_limit" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Initially Visible Active Filters</label>
+                    <backend_model>KramKit\LayerNavigation\Model\Profile\Backend</backend_model>
+                    <validate>required-entry validate-digits</validate>
+                    <comment>Enter 0 to show all active values. Additional values remain available under a disclosure.</comment>
+                </field>
+            </group>
+            <include path="KramKit_LayerNavigation::system/interaction.xml"/>
+            <include path="KramKit_LayerNavigation::system/allproducts.xml"/>
+            <include path="KramKit_LayerNavigation::system/special.xml"/>
+            <include path="KramKit_LayerNavigation::system/content.xml"/>
+            <include path="KramKit_LayerNavigation::system/range.xml"/>
+            <include path="KramKit_LayerNavigation::system/presentation.xml"/>
+            <include path="KramKit_LayerNavigation::system/friendly.xml"/>
+            <include path="KramKit_LayerNavigation::system/grouping.xml"/>
+            <include path="KramKit_LayerNavigation::system/brands.xml"/>
+            <include path="KramKit_LayerNavigation::system/scroll.xml"/>
+            <include path="KramKit_LayerNavigation::system/analytics.xml"/>
+        </section>
+    </system>
+</config>

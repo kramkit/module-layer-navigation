@@ -1,0 +1,15 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<ul class="kk-product-option-icons">
+    <?php foreach ($block->getData('icons') as $icon): ?>
+        <li><details>
+            <summary>
+                <img src="<?= $escaper->escapeUrl($icon['image']) ?>" alt="<?= $escaper->escapeHtmlAttr($icon['alt']) ?>"
+                     width="48" height="48" loading="lazy">
+            </summary>
+            <p><?= $escaper->escapeHtml($icon['help']) ?></p>
+        </details></li>
+    <?php endforeach; ?>
+</ul>

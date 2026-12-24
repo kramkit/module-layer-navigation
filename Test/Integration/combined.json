@@ -1,0 +1,122 @@
+{
+    "friendly/enabled": "1",
+    "friendly/rules": {
+        "key": "f",
+        "suffix": ".html",
+        "join": "+",
+        "attributes": {
+            "kk_tone": "tone",
+            "kk_fit": "fit"
+        }
+    },
+    "friendly/legacy": "old-trail/amber.html => kramkit-trail.html/f/tone~amber.html",
+    "content/enabled": "1",
+    "content/options": {
+        "amber": {
+            "attribute": "kk_tone",
+            "option": 4,
+            "alias": "amber",
+            "featured": true
+        }
+    },
+    "content/landings": {
+        "amber-page": {
+            "categories": [
+                3,
+                4
+            ],
+            "conditions": {
+                "kk_tone": [
+                    4
+                ]
+            },
+            "strict": true,
+            "title": "Amber Trail",
+            "meta_title": "Amber Trail Accessories",
+            "meta_description": "Amber merchandise",
+            "top": "Amber banner",
+            "bottom": "Amber details",
+            "canonical": "current",
+            "robots": "INDEX,FOLLOW",
+            "sitemap": true
+        }
+    },
+    "content/seo": {
+        "single": "INDEX,FOLLOW",
+        "multiple": "NOINDEX,FOLLOW",
+        "canonical": "current",
+        "nofollow": "auto",
+        "prefer_listing_rules": true,
+        "pagination_links": true
+    },
+    "presentation/placement": "both",
+    "category_tree/enabled": "1",
+    "category_tree/anchor": "root",
+    "category_tree/counts": "1",
+    "category_tree/mode": "multi",
+    "grouping/enabled": "1",
+    "grouping/groups": {
+        "warm": {
+            "attribute": "kk_tone",
+            "members": [
+                6,
+                7
+            ],
+            "label": "Trail pair",
+            "alias": "pair",
+            "color": "#123abc",
+            "featured": true
+        },
+        "sports": {
+            "attribute": "kk_use",
+            "members": [
+                16,
+                17
+            ],
+            "label": "Outdoor",
+            "alias": "sports"
+        }
+    },
+    "profiles/attributes": {
+        "kk_tone": {
+            "placement": "both",
+            "expansion": "always",
+            "top_position": 1,
+            "side_position": 2,
+            "mode": "any",
+            "display": "images_labels",
+            "limit": 12
+        },
+        "kk_fit": {
+            "placement": "both",
+            "expansion": "always",
+            "top_position": 2,
+            "side_position": 1,
+            "mode": "any"
+        },
+        "kk_use": {
+            "mode": "all"
+        }
+    },
+    "brands/enabled": "1",
+    "brands/attribute": "kk_tone",
+    "brands/show_menu": "1",
+    "brands/show_related": "1",
+    "brands/sitemap": "1",
+    "brands/sort": "name",
+    "scroll/page_limit": "15",
+    "scroll/background": "#123456",
+    "scroll/automatic_limit": "6",
+    "scroll/footer_selector": ".page-footer",
+    "range/appearance": "dark",
+    "range/color": "#A03040",
+    "range/price_step": "5",
+    "analytics/enabled": "1",
+    "analytics/sessions": "1",
+    "interaction/desktop": "instant",
+    "interaction/mobile": "apply",
+    "scroll/desktop": "button",
+    "scroll/mobile": "button",
+    "general/enabled": "1",
+    "range/price_enabled": "1"
+}

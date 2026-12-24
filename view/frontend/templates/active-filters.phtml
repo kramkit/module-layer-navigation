@@ -1,0 +1,41 @@
+<?php
+/** @var \Magento\LayeredNavigation\Block\Navigation\State $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$chosen = array_values($block->getActiveFilters());
+$visible = max(1, (int) $block->getData('kk_state_limit'));
+$remaining = count($chosen) - $visible;
+?>
+<section class="filter-current kk-active-filters" aria-label="<?= $escaper->escapeHtmlAttr(__('Your selections')) ?>">
+    <div class="kk-active-filters__heading">
+        <?= $escaper->escapeHtml(__('Your selections')) ?>
+        <span><?= count($chosen) ?></span>
+    </div>
+    <div class="kk-active-filters__items">
+        <?php foreach ($chosen as $index => $selection): ?>
+            <?php
+            $filterLabel = (string) $selection->getName();
+            $value = $block->stripTags($selection->getLabel());
+            $reset = $selection->getClearLinkUrl();
+            $action = $reset ? __('Previous %1 filter', $filterLabel) : __('Remove active %1 filter: %2', $filterLabel, $value);
+            ?>
+            <?php if ($index === $visible): ?>
+                <details class="kk-active-filters__more">
+                    <summary><?= $escaper->escapeHtml(__('%1 more active filters', $remaining)) ?></summary>
+            <?php endif; ?>
+            <div class="kk-selection">
+                <a href="<?= $escaper->escapeUrl($selection->getRemoveUrl()) ?>" rel="nofollow"
+                   aria-label="<?= $escaper->escapeHtmlAttr($action) ?>" title="<?= $escaper->escapeHtmlAttr($action) ?>">
+                    <span class="filter-label"><?= $escaper->escapeHtml($filterLabel) ?></span>
+                    <strong class="filter-value"><?= $escaper->escapeHtml($value) ?></strong>
+                    <span aria-hidden="true"><?= $reset ? '↶' : '×' ?></span>
+                </a>
+                <?php if ($reset): ?>
+                    <a href="<?= $escaper->escapeUrl($reset) ?>" rel="nofollow">
+                        <?= $escaper->escapeHtml($selection->getFilter()->getClearLinkText()) ?>
+                    </a>
+                <?php endif; ?>
+            </div>
+        <?php endforeach; ?>
+        <?php if ($remaining > 0): ?></details><?php endif; ?>
+    </div>
+</section>

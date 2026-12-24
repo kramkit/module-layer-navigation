@@ -1,0 +1,64 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Navigation $block */
+/** @var \Magento\Framework\Escaper $escaper */
+if (!$block->showShortcuts() && $block->getMode(false) === 'off' && $block->getMode(true) === 'off') {
+    return;
+}
+?>
+<div hidden data-kk-navigation
+     data-kk-base="<?= $escaper->escapeHtmlAttr($block->listingPath()) ?>"
+     data-kk-selection="<?= $escaper->escapeHtmlAttr($block->showShortcuts() ? $block->selectionJson() : '[]') ?>"
+     data-kk-context="<?= $escaper->escapeHtmlAttr($block->contextKey()) ?>"
+     data-kk-friendly="<?= $escaper->escapeHtmlAttr($block->friendlyKey()) ?>"
+     data-mode="<?= $escaper->escapeHtmlAttr($block->getMode(false)) ?>"
+     data-mobile-mode="<?= $escaper->escapeHtmlAttr($block->getMode(true)) ?>"
+     data-scroll="<?= $escaper->escapeHtmlAttr($block->scrollTarget()) ?>"
+     data-total="<?= (int) $block->getResultCount() ?>"
+     <?php if ($block->showShortcuts()): ?>
+         data-widen-label="<?= $escaper->escapeHtmlAttr(__('Keep your selections and include another option')) ?>"
+         data-add-label="<?= $escaper->escapeHtmlAttr(__('Include %1')) ?>"
+     <?php endif; ?>
+     data-apply-label="<?= $escaper->escapeHtmlAttr(__('Update products')) ?>"
+     data-cancel-label="<?= $escaper->escapeHtmlAttr(__('Discard changes')) ?>"
+     data-loading-label="<?= $escaper->escapeHtmlAttr(__('Updating products…')) ?>"
+     data-list-label="<?= $escaper->escapeHtmlAttr(__('Product list')) ?>"
+     data-results-label="<?= $escaper->escapeHtmlAttr(__('Matching products: %1')) ?>"
+     data-error-label="<?= $escaper->escapeHtmlAttr(__('Could not update the product list.')) ?>"
+     data-fallback-label="<?= $escaper->escapeHtmlAttr(__('Open results page')) ?>"></div>
+<?php if ($block->showShortcuts()): ?>
+    <section class="kk-views" hidden data-kk-views
+             aria-label="<?= $escaper->escapeHtmlAttr(__('Filter shortcuts')) ?>"
+             data-remove="<?= $escaper->escapeHtmlAttr(__('Remove %1')) ?>"
+             data-edit="<?= $escaper->escapeHtmlAttr(__('Edit name')) ?>"
+             data-edit-label="<?= $escaper->escapeHtmlAttr(__('Edit name: %1')) ?>"
+             data-name-label="<?= $escaper->escapeHtmlAttr(__('Saved view name')) ?>"
+             data-save-name="<?= $escaper->escapeHtmlAttr(__('Save')) ?>"
+             data-cancel-name="<?= $escaper->escapeHtmlAttr(__('Cancel')) ?>"
+             data-name-error="<?= $escaper->escapeHtmlAttr(__('Enter a name between 1 and 180 characters.')) ?>"
+             data-storage-error="<?= $escaper->escapeHtmlAttr(__('Saved view changes could not be saved on this device.')) ?>"
+             data-saved="<?= $escaper->escapeHtmlAttr(__('Filters saved')) ?>"
+             data-removed="<?= $escaper->escapeHtmlAttr(__('Saved view removed')) ?>"
+             data-renamed="<?= $escaper->escapeHtmlAttr(__('Saved view renamed')) ?>"
+             data-copied="<?= $escaper->escapeHtmlAttr(__('Link copied')) ?>">
+        <div class="kk-views__tools">
+            <strong data-view-title></strong>
+            <button type="button" data-view-save
+                    title="<?= $escaper->escapeHtmlAttr(__('Saved on this device')) ?>">
+                <svg aria-hidden="true" width="15" height="17" viewBox="0 0 16 18">
+                    <path d="M2 2H14V16L8 12L2 16Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                </svg>
+                <span data-save-label><?= $escaper->escapeHtml(__('Save filters')) ?></span>
+                <span data-saved-label hidden><?= $escaper->escapeHtml(__('Remove from saved')) ?></span>
+            </button>
+            <button type="button" data-view-copy><?= $escaper->escapeHtml(__('Copy link')) ?></button>
+            <a data-view-undo hidden><?= $escaper->escapeHtml(__('Undo last change')) ?></a>
+            <details hidden>
+                <summary><?= $escaper->escapeHtml(__('Saved views')) ?> <span data-view-count></span></summary>
+                <ul role="list" data-view-list></ul>
+                <small><?= $escaper->escapeHtml(__('Saved on this device')) ?></small>
+            </details>
+        </div>
+        <input data-view-link type="text" readonly hidden aria-label="<?= $escaper->escapeHtmlAttr(__('Copy this link')) ?>">
+        <span role="status" aria-atomic="true" class="kk-views__status"></span>
+    </section>
+<?php endif; ?>

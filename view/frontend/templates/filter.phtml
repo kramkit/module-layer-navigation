@@ -1,0 +1,118 @@
+<?php
+/** @var \Magento\LayeredNavigation\Block\Navigation\FilterRenderer $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$facet = $block->getData('kk_facet');
+if (empty($facet['items']) || !is_array($facet['items'])) {
+    return;
+}
+$name = (string) ($facet['label'] ?? '');
+$mode = $facet['display'] ?? 'inherit';
+$counts = !empty($facet['showCounts']);
+$height = (int) ($facet['listHeight'] ?? 0);
+$size = $height ? 'regular' : ($facet['listSize'] ?? '');
+$id = uniqid('kk-options-');
+$expansion = $facet['expansion'] ?? 'auto';
+?>
+<section class="kk-facet<?= empty($facet['multiple']) ? '' : ' kk-facet--multiple' ?>"
+         data-kk-code="<?= $escaper->escapeHtmlAttr($facet['code'] ?? '') ?>"
+         <?php if (!empty($facet['canWiden'])): ?>data-kk-widen="<?= $escaper->escapeHtmlAttr($name) ?>"<?php endif; ?>
+         data-kk-display="<?= $escaper->escapeHtmlAttr($mode) ?>"
+         data-kk-limit="<?= (int) ($facet['limit'] ?? 0) ?>"
+         data-kk-search-threshold="<?= (int) ($facet['searchThreshold'] ?? 0) ?>"
+         <?php if ($height): ?>data-kk-height="<?= (int) $height ?>"<?php endif; ?>
+         <?= empty($facet['featuredOnly']) ? '' : 'data-kk-featured-only' ?>
+         <?php if ($expansion !== 'auto'): ?>data-kk-special-expansion="<?= $escaper->escapeHtmlAttr($expansion) ?>"<?php endif; ?>>
+    <?php if (!empty($facet['helpText'])): ?>
+        <details class="kk-facet-help">
+            <summary aria-label="<?= $escaper->escapeHtmlAttr(__('About the %1 filter', $name)) ?>">
+                <?= $escaper->escapeHtml(__('Filter help')) ?>
+            </summary>
+            <p><?= $escaper->escapeHtml($facet['helpText']) ?></p>
+        </details>
+    <?php endif; ?>
+    <div class="kk-facet__search" data-kk-search-box hidden>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/>
+        </svg>
+        <input type="search" data-kk-facet-search autocomplete="off" spellcheck="false"
+               class="kk-facet__search-input" aria-controls="<?= $escaper->escapeHtmlAttr($id) ?>"
+               aria-label="<?= $escaper->escapeHtmlAttr(__('Search %1 options', $name)) ?>"
+               placeholder="<?= $escaper->escapeHtmlAttr(__('Search options…')) ?>">
+        <button type="button" class="kk-facet__clear" data-kk-facet-clear hidden
+                aria-label="<?= $escaper->escapeHtmlAttr(__('Clear option search')) ?>">×</button>
+    </div>
+    <p class="kk-facet__search-status" data-kk-empty role="status" aria-live="polite" aria-atomic="true"
+       data-kk-matches="<?= $escaper->escapeHtmlAttr(__('Matching options: %1')) ?>"
+       data-kk-no-matches="<?= $escaper->escapeHtmlAttr(__('No matching options.')) ?>"
+       data-kk-suggestions="<?= $escaper->escapeHtmlAttr(__('Similar options are marked as suggestions.')) ?>"></p>
+    <div class="kk-facet__tools kk-facet__tools--before">
+        <button type="button" data-kk-only hidden aria-pressed="false"
+                aria-controls="<?= $escaper->escapeHtmlAttr($id) ?>"><?= $escaper->escapeHtml(__('Only selected')) ?></button>
+    </div>
+    <ul id="<?= $escaper->escapeHtmlAttr($id) ?>"
+        class="kk-facet__options<?= $size ? ' kk-facet-list--' . $escaper->escapeHtmlAttr($size) : '' ?>"
+        role="list"
+        aria-label="<?= $escaper->escapeHtmlAttr(__('%1 options', $name)) ?>" <?= $size ? 'tabindex="0"' : '' ?>>
+        <?php foreach ($facet['items'] as $position => $option): ?>
+            <?php
+            $label = (string) $option['label'];
+            $chosen = !empty($option['selected']);
+            $available = $option['url'] !== '';
+            $count = max(0, (int) $option['count']);
+            $description = $id . '-' . (int) $position;
+            $kind = $option['swatch']['type'] ?? '';
+            $sample = (string) ($option['swatch']['value'] ?? '');
+            if ($kind === 'color' && !preg_match('/^#(?:[a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/iD', $sample)) {
+                $kind = '';
+            }
+            $visualOnly = ($mode === 'images' && in_array($kind, ['image', 'color'], true))
+                || ($mode === 'text_swatches' && $kind === 'text');
+            ?>
+            <li class="kk-facet__item" data-kk-option data-kk-selected="<?= (int) $chosen ?>"
+                data-kk-label="<?= $escaper->escapeHtmlAttr($label) ?>"
+                <?= empty($option['featured']) ? '' : 'data-kk-featured="1"' ?>>
+                <?php if ($available): ?>
+                    <a class="kk-facet__link<?= $chosen ? ' kk-facet__link--selected' : '' ?>"
+                       href="<?= $escaper->escapeUrl($option['url']) ?>"
+                       <?= ($option['nofollow'] ?? $facet['nofollow'] ?? true) ? 'rel="nofollow"' : '' ?>
+                       <?php if (empty($option['group'])): ?>
+                           data-kk-link data-kk-value="<?= $escaper->escapeHtmlAttr($option['value']) ?>"
+                       <?php else: ?>
+                           data-kk-group-link="<?= $escaper->escapeHtmlAttr($option['members']) ?>"
+                       <?php endif; ?>
+                       <?= $chosen ? 'aria-current="true"' : '' ?>
+                       <?php if ($counts): ?>aria-describedby="<?= $escaper->escapeHtmlAttr($description) ?>"<?php endif; ?>
+                       aria-label="<?= $escaper->escapeHtmlAttr($chosen ? __('Remove %1 filter', $label) : __('Filter by %1', $label)) ?>">
+                <?php else: ?>
+                    <span class="kk-facet__link kk-facet__link--disabled" aria-disabled="true">
+                <?php endif; ?>
+                    <?php if ($kind === 'color'): ?>
+                        <svg class="kk-facet__swatch" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="12" fill="<?= $escaper->escapeHtmlAttr($sample) ?>"/>
+                        </svg>
+                    <?php elseif ($kind === 'image'): ?>
+                        <img class="kk-facet__swatch" src="<?= $escaper->escapeUrl($sample) ?>"
+                             width="24" height="24" loading="lazy" alt="">
+                    <?php elseif ($kind === 'text' && ($visualOnly || $sample !== $label)): ?>
+                        <span class="kk-facet__swatch kk-facet__swatch--text" aria-hidden="true"><?= $escaper->escapeHtml($sample) ?></span>
+                    <?php else: ?>
+                        <span class="kk-facet__choice" aria-hidden="true"></span>
+                    <?php endif; ?>
+                    <span class="<?= $visualOnly ? 'kk-facet__sr-only' : 'kk-facet__label' ?>"><?= $escaper->escapeHtml($label) ?></span>
+                    <?php if ($chosen): ?><span class="kk-facet__tick" aria-hidden="true"></span><?php endif; ?>
+                    <?php if ($counts): ?>
+                        <span class="kk-facet__count" aria-hidden="true"><?= (int) $count ?></span>
+                        <span class="kk-facet__sr-only" id="<?= $escaper->escapeHtmlAttr($description) ?>"><?= $escaper->escapeHtml($count === 1 ? __('1 product') : __('%1 products', $count)) ?></span>
+                    <?php endif; ?>
+                <?php if ($available): ?></a><?php else: ?></span><?php endif; ?>
+                <span class="kk-facet__suggestion"><?= $escaper->escapeHtml(__('Suggested match')) ?></span>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <div class="kk-facet__tools">
+        <button type="button" data-kk-more hidden aria-expanded="false"
+                aria-controls="<?= $escaper->escapeHtmlAttr($id) ?>"
+                data-kk-more-label="<?= $escaper->escapeHtmlAttr(__('See %1 more choices')) ?>"
+                data-kk-less-label="<?= $escaper->escapeHtmlAttr(__('Show fewer choices')) ?>"><?= $escaper->escapeHtml(__('See all choices')) ?></button>
+    </div>
+</section>

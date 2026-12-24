@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="interaction" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Filter Updates</label>
+        <field id="desktop" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Apply Changes on Desktop</label>
+            <source_model>KramKit\LayerNavigation\Model\Source\Interaction</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+        <field id="mobile" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Apply Changes on Mobile</label>
+            <source_model>KramKit\LayerNavigation\Model\Source\Interaction</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+        <field id="scroll" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Scroll After Updating Products</label>
+            <source_model>KramKit\LayerNavigation\Model\Source\ScrollTarget</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+        <field id="shortcuts" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Filter shortcuts</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+    </group>
+</include>

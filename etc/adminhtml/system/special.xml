@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="special" translate="label" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Product Conditions</label>
+        <field id="kk_stock" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Availability</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+        <field id="salable_quantity" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Require Positive Salable Quantity</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+            <comment>Managed simple products only. Includes reservations and the out-of-stock threshold. Reindex Catalog Search after changing this setting. Keep Magento cron running.</comment>
+        </field>
+        <field id="kk_new" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>New Arrivals</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+        <field id="kk_sale" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Discounted Products</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+        <field id="kk_rating" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Customer Rating</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+        <field id="select_variant" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Preselect Matching Swatches on Product Cards</label>
+            <comment>Choose matching options from a single available variant. Existing configured defaults take precedence.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Config\SettingsBackend</backend_model>
+        </field>
+    </group>
+</include>

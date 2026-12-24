@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="brands" translate="label" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Brand Directory and Product Pages</label>
+        <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Brands</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="route_prefix" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Brand URL Prefix</label>
+            <comment>One unused URL segment. Update inbound links and redirects when changing this value.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\AllProducts\RouteBackend</backend_model>
+        </field>
+        <field id="directory_page" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Directory Introduction CMS Page</label>
+            <source_model>KramKit\LayerNavigation\Model\Source\DirectoryPages</source_model>
+            <comment>Optional active CMS page identifier. Its content appears before the directory. Avoid placing another directory widget on that page.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\AllProducts\RouteBackend</backend_model>
+        </field>
+        <field id="url_suffix" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Brand URL Suffix</label>
+            <comment>Applies to the brand directory and brand pages. Keep the prefix free of dots and slashes.</comment>
+            <source_model>KramKit\LayerNavigation\Model\AllProducts\RouteSuffix</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\AllProducts\RouteBackend</backend_model>
+        </field>
+        <field id="attribute" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Attribute for Brand Names</label>
+            <comment>Choose a filterable product attribute with a single selection.</comment>
+            <source_model>KramKit\LayerNavigation\Model\Brand\Attributes</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="show_menu" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Show Directory in Main Menu</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="show_account" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Show Directory in Account and Top Links</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="show_product_logo" translate="label" type="select" sortOrder="250" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Show Brand on Product Pages</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="show_listing_logo" translate="label comment" type="select" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Show Brand Logos on Product Cards</label>
+            <comment>The attribute must be enabled for use in product listings.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="show_related" translate="label" type="select" sortOrder="280" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Recommend Products From This Brand</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="more_limit" translate="label comment" type="text" sortOrder="290" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Maximum Brand Recommendations</label>
+            <comment>Enter a whole number from 1 to 12.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="sort" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Default Brand Product Sort Order</label>
+            <source_model>KramKit\LayerNavigation\Model\Brand\Sort</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="sitemap" translate="label" type="select" sortOrder="350" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Include Brand Pages in the Sitemap</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="popup" translate="label" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Open a Brand Picker in the Menu</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="popup_logos" translate="label" type="select" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Logos in the Brand Menu</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="popup_counts" translate="label" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Item Totals in the Brand Menu</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="popup_alphabet" translate="label" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Find Brands by Initial in the Menu</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="show_empty" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Show Explicitly Listed Empty Brands</label>
+            <comment>Each empty brand also needs permission to appear in its brand profile.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="tooltip_directory" translate="label" type="select" sortOrder="320" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Brand Help in the Directory</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="tooltip_product" translate="label" type="select" sortOrder="340" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Brand Help on Product Pages</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="tooltip_listing" translate="label" type="select" sortOrder="330" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Brand Help on Product Cards</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="tooltip_template" translate="label comment" type="textarea" sortOrder="310" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Brand Help Text Template</label>
+            <comment>Use {title}, {image}, {small_image}, {description}, or {short_description}. Empty uses the short description.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="more_title" translate="label comment" type="text" sortOrder="300" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Recommendation Heading</label>
+            <comment>Use {brand_name} to insert the brand title. Empty uses the translated default.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="link_label" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Brand Link Label</label>
+            <comment>Used in the main menu and account navigation. Blank uses the translated Brands label.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="popup_logo_width" translate="label comment" type="text" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Picker Image Width (px)</label>
+            <comment>Enter 1 to 800 pixels. Blank uses 120.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="popup_logo_height" translate="label comment" type="text" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Picker Image Height (px)</label>
+            <comment>Enter 1 to 800 pixels. Blank uses 80.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="popup_empty_letters" translate="label comment" type="select" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Show Unavailable Initials in the Menu</label>
+            <comment>Unavailable A–Z letters are displayed as disabled. Available non-Latin letters remain selectable.</comment>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="popup_empty" translate="label comment" type="select" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Show Explicitly Listed Empty Brands in the Dialog</label>
+            <comment>Inherit the directory setting or choose Yes to include empty brands allowed by their profiles.</comment>
+            <source_model>KramKit\LayerNavigation\Model\Brand\DefaultToggle</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="show_product_title" translate="label comment" type="select" sortOrder="230" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Brand Name on Product Pages</label>
+            <comment>Use Default Behavior shows the name when the brand logo is enabled and there is no logo.</comment>
+            <source_model>KramKit\LayerNavigation\Model\Brand\DefaultToggle</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="product_logo_width" translate="label comment" type="text" sortOrder="260" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Page Brand Logo Width</label>
+            <comment>Enter 1 to 800 pixels. Blank uses 100.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="product_logo_height" translate="label comment" type="text" sortOrder="270" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Page Brand Logo Height</label>
+            <comment>Enter 1 to 800 pixels. Blank uses 60.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="show_product_description" translate="label" type="select" sortOrder="240" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Brand Summary on Product Pages</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="listing_logo_width" translate="label comment" type="text" sortOrder="210" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Card Brand Logo Width</label>
+            <comment>Enter 1 to 800 pixels or 1% to 100%. Blank uses 100 pixels.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="listing_logo_height" translate="label comment" type="text" sortOrder="220" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Card Brand Logo Height</label>
+            <comment>Enter 1 to 800 pixels or 1% to 100%. Blank uses 60 pixels.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="bucket_limit" translate="label" type="text" sortOrder="370" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Brands per Search Request (1–500)</label>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="menu_position" translate="label" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Brand Link Position in Main Menu</label>
+            <source_model>KramKit\LayerNavigation\Model\Brand\MenuPosition</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+        <field id="exclude_empty_sitemap" translate="label" type="select" sortOrder="360" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Limit Sitemap to Brands With Products</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Brand\Backend</backend_model>
+        </field>
+    </group>
+</include>

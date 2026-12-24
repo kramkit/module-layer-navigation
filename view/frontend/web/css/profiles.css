@@ -1,0 +1,68 @@
+.kk-facet-help {
+    margin-block: 0 0.75rem;
+}
+
+.kk-facet-help summary,
+.kk-active-filters__more summary {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.kk-facet-help p {
+    margin-block: 0.5rem 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.kk-facet .kk-facet-list--compact,
+.kk-facet .kk-facet-list--regular,
+.kk-facet .kk-facet-list--tall {
+    overflow-y: auto;
+    padding-inline-end: 0.25rem;
+}
+
+.kk-facet-list--compact { max-block-size: 10rem; }
+.kk-facet-list--regular { max-block-size: 16rem; }
+.kk-facet-list--tall { max-block-size: 24rem; }
+
+.kk-facet-help summary:focus-visible,
+.kk-facet__options[tabindex]:focus-visible,
+.kk-active-filters__more summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.kk-active-filters { margin-block: 0 14px; font-size: 14px; color: #172b40; }
+.kk-active-filters__heading {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    font-weight: 600;
+    padding-block: .5rem;
+    border-block-end: 1px solid #d6e0e9;
+}
+.kk-active-filters__heading span { color: #506377; font-variant-numeric: tabular-nums; }
+.kk-active-filters__items { display: grid; }
+.kk-active-filters__more { padding-block: .5rem; }
+.kk-selection {
+    display: grid;
+    overflow-wrap: anywhere;
+    border-block-end: 1px solid #d6e0e9;
+}
+.kk-selection a {
+    display: grid;
+    align-items: center;
+    min-block-size: 44px;
+    padding: .375rem .5rem;
+    color: #123e70;
+    text-decoration: none;
+}
+.kk-selection a:first-child {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 .5rem;
+}
+.kk-selection .filter-label { grid-area: 1 / 1; color: #506377; font-size: .85em; }
+.kk-selection .filter-value { grid-area: 2 / 1; }
+.kk-selection [aria-hidden] { grid-area: 1 / 2 / 3; font-size: 18px; }
+.kk-selection a:hover { background: #edf4fc; text-decoration: underline; }
+.kk-selection a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }

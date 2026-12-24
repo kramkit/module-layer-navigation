@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="allproducts" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>All Products</label>
+        <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Publish the Full Catalog</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <config_path>kramkit_navigation/all_products/enabled</config_path>
+        </field>
+        <field id="route_key" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Catalog URL Key</label>
+            <backend_model>KramKit\LayerNavigation\Model\AllProducts\RouteBackend</backend_model>
+            <config_path>kramkit_navigation/all_products/route_key</config_path>
+            <comment>Enter one URL segment, such as all-products. Leave blank for all-products. Existing storefront pages and URL rewrites take priority.</comment>
+        </field>
+        <field id="url_suffix" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>All Products URL Suffix</label>
+            <comment>Choose a suffix separately from the route key. No suffix keeps the existing path.</comment>
+            <source_model>KramKit\LayerNavigation\Model\AllProducts\RouteSuffix</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\AllProducts\RouteBackend</backend_model>
+            <config_path>kramkit_navigation/all_products/url_suffix</config_path>
+        </field>
+    </group>
+</include>

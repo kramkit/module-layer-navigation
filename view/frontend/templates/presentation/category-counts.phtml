@@ -1,0 +1,8 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Presentation\CategoryCounts $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$counts = $block->counts();
+?>
+<?php if ($counts !== []): ?>
+    <div hidden data-kk-category-counts="<?= $escaper->escapeHtmlAttr(json_encode($counts, JSON_THROW_ON_ERROR)) ?>"></div>
+<?php endif; ?>

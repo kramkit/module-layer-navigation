@@ -1,0 +1,39 @@
+<?php
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$preview = $block->getData('proposal');
+if (!$preview) {
+    return;
+}
+?>
+<p><?= $escaper->escapeHtml(__('Store view %1 · %2 to %3 UTC', $preview['code'], $preview['from'], $preview['to'])) ?></p>
+<?php if (!empty($preview['category'])): ?>
+    <p><?= $escaper->escapeHtml(__('Category ID %1', $preview['category'])) ?></p>
+<?php endif; ?>
+<?php foreach ($preview['blocks'] ?? [] as $panel => $blocks): ?>
+    <h2><?= $escaper->escapeHtml($panel === 'sidebar' ? __('Sidebar') : __('Above products')) ?></h2>
+    <ol>
+        <?php foreach ($blocks as $code => $blockOrder): ?>
+            <li><?= $escaper->escapeHtml(__('%1 (%2) · %3 uses · position %4 → %5',
+                $blockOrder['label'], $code, $blockOrder['uses'], $blockOrder['effective'], $blockOrder['position'])) ?></li>
+        <?php endforeach; ?>
+    </ol>
+<?php endforeach; ?>
+<?php foreach ($preview['groups'] as $code => $group): ?>
+    <h2><?= $escaper->escapeHtml($group['label'] . ' (' . $code . ')') ?></h2>
+    <ol>
+        <?php foreach ($group['selected'] as $option): ?>
+            <li><?= $escaper->escapeHtml(__('%1 · %2 uses', $option['label'], $option['uses'])) ?></li>
+        <?php endforeach; ?>
+    </ol>
+<?php endforeach; ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('*/*/apply')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="token" value="<?= $escaper->escapeHtmlAttr($preview['token']) ?>">
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Apply Filter Order')) ?></button>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', [
+        'store_id' => $preview['store'], 'from' => $preview['from'], 'to' => $preview['to'],
+        'category_id' => $preview['category'] ?? 0,
+    ])) ?>"><?= $escaper->escapeHtml(__('Cancel')) ?></a>
+</form>

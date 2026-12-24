@@ -1,0 +1,82 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Presentation\Filters $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$placement = $block->placement();
+$groups = $block->groups();
+$active = $placement !== 'sidebar' ? $block->active() : [];
+$hasOptions = $groups !== [] || $active !== [];
+if (!$hasOptions && !$block->sticky() && !$block->accordion() && $placement === 'sidebar') {
+    return;
+}
+?>
+<section class="kk-top-filters" data-kk-top-filters data-kk-placement="<?= $escaper->escapeHtmlAttr($placement) ?>"
+         data-kk-sticky="<?= (int) $block->sticky() ?>" data-kk-accordion="<?= (int) $block->accordion() ?>"
+         aria-label="<?= $escaper->escapeHtmlAttr(__('Product filters')) ?>" <?= $hasOptions ? '' : 'hidden' ?>>
+    <details class="kk-top-filters__panel" open>
+        <summary><?= $escaper->escapeHtml(__('Product filters')) ?></summary>
+        <?php if ($active !== []): ?>
+            <div class="filter-current kk-top-filters__active">
+                <ul aria-label="<?= $escaper->escapeHtmlAttr(__('Active filters')) ?>">
+                    <?php foreach ($active as $item): ?>
+                        <li>
+                            <a href="<?= $escaper->escapeUrl($item->getRemoveUrl()) ?>" rel="nofollow"
+                               aria-label="<?= $escaper->escapeHtmlAttr(__('Remove %1 filter', $block->label((string) $item->getLabel()))) ?>">
+                                <?= $escaper->escapeHtml($item->getFilter()->getName()) ?>
+                                <?= $escaper->escapeHtml($block->label((string) $item->getLabel())) ?>
+                                <span aria-hidden="true">×</span>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                <div class="filter-actions">
+                    <a href="<?= $escaper->escapeUrl($block->clearUrl()) ?>" rel="nofollow">
+                        <?= $escaper->escapeHtml(__('Clear All')) ?>
+                    </a>
+                </div>
+            </div>
+        <?php endif; ?>
+        <div class="kk-top-filters__groups">
+            <?php foreach ($groups as $group): ?>
+                <?php $expansion = $group['expansion'] ?? 'auto'; ?>
+                <details class="kk-top-filters__group"
+                         data-kk-filter-group="<?= $escaper->escapeHtmlAttr($group['code']) ?>"
+                    <?php if ($expansion !== 'auto'): ?>
+                         data-kk-special-expansion="<?= $escaper->escapeHtmlAttr($expansion) ?>"
+                    <?php endif; ?>
+                    <?= $expansion === 'always' ? 'open' : '' ?>>
+                    <summary><?= $escaper->escapeHtml($group['label']) ?></summary>
+                    <div class="filter-options-content">
+                        <?php if (($group['helpText'] ?? '') !== ''): ?>
+                            <details class="kk-facet-help">
+                                <summary aria-label="<?= $escaper->escapeHtmlAttr(__('About the %1 filter', $group['label'])) ?>">
+                                    <?= $escaper->escapeHtml(__('Filter help')) ?>
+                                </summary>
+                                <p><?= $escaper->escapeHtml($group['helpText']) ?></p>
+                            </details>
+                        <?php endif; ?>
+                        <?php if (isset($group['facet'])): ?>
+                            <?= /* @noEscape */ $block->facetHtml($group['facet']) ?>
+                        <?php else: ?>
+                            <ul>
+                                <?php foreach ($group['options'] as $option): ?>
+                                    <li>
+                                        <?php if ($option['href'] !== ''): ?>
+                                            <a <?php if ($option['nofollow']): ?>rel="nofollow"<?php endif; ?>
+                                               href="<?= $escaper->escapeUrl($option['href']) ?>"
+                                                <?= $option['active'] ? 'aria-current="true"' : '' ?>>
+                                                <?= $escaper->escapeHtml($option['label']) ?>
+                                                <span>(<?= (int) $option['count'] ?>)</span>
+                                            </a>
+                                        <?php else: ?>
+                                            <span aria-disabled="true"><?= $escaper->escapeHtml($option['label']) ?> (0)</span>
+                                        <?php endif; ?>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
+                    </div>
+                </details>
+            <?php endforeach; ?>
+        </div>
+    </details>
+</section>

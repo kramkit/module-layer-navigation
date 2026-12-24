@@ -1,0 +1,122 @@
+.kk-scroll {
+    --kk-scroll-background: #f4f5f5;
+    --kk-scroll-text: #172521;
+    --kk-scroll-border: #4a6259;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem 1rem;
+    margin-block: 0.75rem;
+}
+
+.kk-scroll[hidden],
+.kk-scroll [hidden] {
+    display: none !important;
+}
+
+.kk-scroll[data-appearance="accent"] {
+    --kk-scroll-background: #e5efff;
+    --kk-scroll-text: #102b50;
+    --kk-scroll-border: #185792;
+}
+
+.kk-scroll[data-appearance="contrast"] {
+    --kk-scroll-background: #202020;
+    --kk-scroll-text: #fff;
+    --kk-scroll-border: #fff;
+}
+
+.kk-scroll__action,
+.kk-scroll__top {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--kk-scroll-border);
+    border-radius: 0.375rem;
+    background-color: var(--kk-scroll-background);
+    color: var(--kk-scroll-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kk-scroll__action:active,
+.kk-scroll__top:active {
+    background-color: var(--kk-scroll-border);
+    color: var(--kk-scroll-background);
+}
+
+.kk-scroll__action[aria-disabled="true"] {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.kk-scroll__action:focus-visible,
+.kk-scroll__top:focus-visible,
+.kk-scroll__page:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.kk-scroll__status {
+    margin: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.kk-scroll__status:empty {
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+}
+
+.kk-scroll__sentinel {
+    display: block;
+    block-size: 1px;
+}
+
+.kk-scroll__sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.kk-scroll__info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem 1rem;
+    inline-size: 100%;
+}
+
+.kk-scroll--next:has(.kk-scroll__info[data-style="sticky"]:not([hidden])) {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 2;
+    padding: 0.5rem;
+    border: 1px solid var(--kk-scroll-border);
+    border-radius: 0.375rem;
+    background-color: var(--kk-scroll-background);
+    color: var(--kk-scroll-text);
+}
+
+.kk-scroll__page {
+    grid-column: 1 / -1;
+    flex-basis: 100%;
+    padding: 0.375rem 0.625rem;
+    list-style: none;
+    color: inherit;
+    font-weight: 600;
+}
+
+.kk-scroll__page[data-marker-style="pill"] {
+    align-self: start;
+    justify-self: start;
+    inline-size: fit-content;
+    border: 1px solid currentColor;
+    border-radius: 1rem;
+}

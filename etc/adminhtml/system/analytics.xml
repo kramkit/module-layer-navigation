@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="analytics" translate="label" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Filter Usage</label>
+        <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Collect Local Filter Usage</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Analytics\Backend</backend_model>
+            <comment>Count newly applied select and multiselect options in the storefront. No third-party telemetry.</comment>
+        </field>
+        <field id="sessions" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Count Daily Filter Sessions</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Analytics\Backend</backend_model>
+            <comment>Count browser tabs using a temporary random token per store and UTC day. Requires filter usage collection. Disabled by default.</comment>
+        </field>
+        <field id="adaptive_order" translate="label comment" type="select" sortOrder="22" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Order Filters by Successful Use</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Analytics\Backend</backend_model>
+            <comment>Update filter order daily using selections that returned products. Manual positions stay in place.</comment>
+            <depends><field id="enabled">1</field></depends>
+        </field>
+        <field id="minimum_uses" translate="label comment" type="text" sortOrder="24" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Minimum Successful Uses per Filter</label>
+            <validate>required-entry validate-digits</validate>
+            <backend_model>KramKit\LayerNavigation\Model\Analytics\Backend</backend_model>
+            <comment>Enter 5 to 10000. At least two filters must reach this number in the same store view and category.</comment>
+            <depends><field id="enabled">1</field><field id="adaptive_order">1</field></depends>
+        </field>
+        <field id="retention_days" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Retention in Days</label>
+            <validate>required-entry validate-digits</validate>
+            <backend_model>KramKit\LayerNavigation\Model\Analytics\Backend</backend_model>
+            <comment>Enter 7 to 90. Expired totals are removed by the retention job.</comment>
+        </field>
+        <field id="report_option_limit" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Report Options per Attribute</label>
+            <validate>required-entry validate-digits</validate>
+            <backend_model>KramKit\LayerNavigation\Model\Analytics\Backend</backend_model>
+            <comment>Enter 2 to 50. This controls the report display.</comment>
+        </field>
+        <field id="schedule" translate="label comment" type="text" sortOrder="50" showInDefault="1">
+            <label>Daily Retention Schedule</label>
+            <backend_model>KramKit\LayerNavigation\Model\Analytics\Backend</backend_model>
+            <comment>Enter a daily cron expression in UTC, such as 17 3 * * *.</comment>
+        </field>
+    </group>
+</include>

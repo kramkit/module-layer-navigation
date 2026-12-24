@@ -1,0 +1,17 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Brand\Header $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$brand = $block->brand();
+if (!$brand || ($brand['image'] === '' && $brand['description'] === '' && $brand['cms_block'] === '')) {
+    return;
+}
+?>
+<div class="kk-brand-header">
+    <?php if ($brand['image'] !== ''): ?>
+        <img src="<?= $escaper->escapeUrl($brand['image']) ?>" alt="<?= $escaper->escapeHtmlAttr($brand['alt']) ?>">
+    <?php endif; ?>
+    <?php if ($brand['description'] !== ''): ?>
+        <p><?= $escaper->escapeHtml($brand['description']) ?></p>
+    <?php endif; ?>
+    <?= /* @noEscape */ $block->content($brand['cms_block']) ?>
+</div>

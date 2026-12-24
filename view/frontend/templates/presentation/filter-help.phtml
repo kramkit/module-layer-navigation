@@ -1,0 +1,21 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \KramKit\LayerNavigation\Model\Special\Filter $filter */
+$filter = $block->getData('kk_special');
+$helpText = $filter->helpText();
+$expansion = $filter->expansion();
+?>
+<span hidden data-kk-special-code="<?= $escaper->escapeHtmlAttr($filter->getRequestVar()) ?>"
+    <?php if ($expansion !== 'auto'): ?>
+      data-kk-special-expansion="<?= $escaper->escapeHtmlAttr($expansion) ?>"
+    <?php endif; ?>
+></span>
+<?php if ($helpText !== ''): ?>
+    <details class="kk-facet-help">
+        <summary aria-label="<?= $escaper->escapeHtmlAttr(__('About the %1 filter', $filter->getName())) ?>">
+            <?= $escaper->escapeHtml(__('Filter help')) ?>
+        </summary>
+        <p><?= $escaper->escapeHtml($helpText) ?></p>
+    </details>
+<?php endif; ?>

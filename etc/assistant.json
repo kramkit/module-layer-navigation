@@ -1,0 +1,22 @@
+{
+    "acl": "KramKit_LayerNavigation::config",
+    "cache_types": ["block_html", "full_page"],
+    "fields": {
+        "swatches_with_labels": {
+            "path": "kramkit_navigation/general/swatches",
+            "backend_model": "KramKit\\LayerNavigation\\Model\\Config\\SettingsBackend",
+            "title": "Show Swatches with Labels",
+            "scopes": ["default", "websites", "stores"],
+            "value": true,
+            "reason": "Give shoppers both a visual swatch and the option name for eligible filters that inherit the store setting."
+        },
+        "filter_help": {
+            "path": "kramkit_navigation/profiles/show_help",
+            "backend_model": "KramKit\\LayerNavigation\\Model\\Profile\\Backend",
+            "title": "Show Filter Help",
+            "scopes": ["default", "websites", "stores"],
+            "value": true,
+            "reason": "Show the help text merchants have configured for individual filters."
+        }
+    }
+}

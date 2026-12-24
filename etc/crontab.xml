@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="kramkit_navigation_new_day" instance="KramKit\LayerNavigation\Cron\NewDay" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="kramkit_navigation_reservations" instance="KramKit\LayerNavigation\Cron\Reservations" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="kramkit_navigation_analytics" instance="KramKit\LayerNavigation\Cron\AnalyticsRetention" method="execute">
+            <config_path>kramkit_navigation/analytics/schedule</config_path>
+        </job>
+    </group>
+</config>

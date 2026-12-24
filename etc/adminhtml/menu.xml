@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="KramKit_LayerNavigation::brands" title="Brand Profiles" translate="title"
+             module="KramKit_LayerNavigation" sortOrder="75" parent="Magento_Backend::content"
+             action="kramkit_brand/brand/index" resource="KramKit_LayerNavigation::brands"/>
+        <add id="KramKit_LayerNavigation::analytics_report" title="Filter Usage" translate="title"
+             module="KramKit_LayerNavigation" sortOrder="275" parent="Magento_Backend::stores_settings"
+             action="kramkit_analytics/report/index" resource="KramKit_LayerNavigation::analytics_report"/>
+        <add id="KramKit_LayerNavigation::navigation_filters" title="Filter Layout Editor" translate="title"
+             module="KramKit_LayerNavigation" sortOrder="274" parent="Magento_Backend::stores_settings"
+             action="adminhtml/system_config/edit/section/kramkit_navigation" resource="KramKit_LayerNavigation::config"/>
+    </menu>
+</config>

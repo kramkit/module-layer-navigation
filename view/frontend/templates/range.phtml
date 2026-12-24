@@ -1,0 +1,105 @@
+<?php
+
+/** @var \Magento\LayeredNavigation\Block\Navigation\FilterRenderer $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$range = $block->getData('kk_range');
+if (!is_array($range)) {
+    return;
+}
+$unit = $range['unit'] !== '' ? $range['unit'] : $range['currency'];
+$controls = $range['fields'] || $range['slider'] || $range['remove'];
+?>
+<?php if ($range['price_tax_notice'] !== null && ($controls || $range['intervals'])): ?>
+    <p class="kk-range__hint"><?= $escaper->escapeHtml($range['price_tax_notice']) ?></p>
+<?php endif; ?>
+<?php if ($controls): ?>
+    <fieldset class="kk-range kk-range--<?= $escaper->escapeHtmlAttr($range['appearance']) ?>"
+              data-kk-range
+              data-kk-code="<?= $escaper->escapeHtmlAttr($range['code']) ?>"
+              data-kk-url="<?= $escaper->escapeHtmlAttr($range['url']) ?>"
+              data-kk-locale="<?= $escaper->escapeHtmlAttr($range['locale']) ?>"
+              data-kk-rate="<?= $escaper->escapeHtmlAttr((string) $range['rate']) ?>"
+              data-kk-price="<?= $range['price'] ? '1' : '0' ?>"
+              data-kk-color="<?= $escaper->escapeHtmlAttr($range['color']) ?>"
+              data-kk-input-min="<?= $escaper->escapeHtmlAttr($range['input_min'] ?? '') ?>"
+              data-kk-input-max="<?= $escaper->escapeHtmlAttr($range['input_max'] ?? '') ?>"
+              data-kk-unit="<?= $escaper->escapeHtmlAttr($range['unit']) ?>"
+              data-kk-unit-position="<?= $escaper->escapeHtmlAttr($range['unit_position']) ?>"
+              data-kk-currency="<?= $escaper->escapeHtmlAttr($range['currency']) ?>"
+              data-kk-hide-zero-fraction="<?= $range['hide_zero_fraction'] ? '1' : '0' ?>"
+              data-kk-invalid="<?= $escaper->escapeHtmlAttr(__('Enter a number within the allowed range, or leave the field blank.')) ?>"
+              hidden>
+        <legend class="kk-range__sr-only"><?= $escaper->escapeHtml(__('%1 range', $range['name'])) ?></legend>
+        <?php if ($range['fields'] || $range['slider']): ?>
+            <div class="kk-range__bounds">
+                <?php foreach (['from' => __('Minimum'), 'to' => __('Maximum')] as $bound => $label): ?>
+                    <div class="kk-range__bound">
+                        <?php if ($range['fields']): ?>
+                            <label class="kk-range__manual">
+                                <span><?= $escaper->escapeHtml($label) ?>
+                                    <?php if ($unit !== ''): ?>
+                                        (<?= $escaper->escapeHtml($unit) ?>)
+                                    <?php endif; ?>
+                                </span>
+                                <input type="text" inputmode="decimal" autocomplete="off" maxlength="24"
+                                       data-kk-bound="<?= $escaper->escapeHtmlAttr($bound) ?>"
+                                       value="<?= $escaper->escapeHtmlAttr($range[$bound] ?? '') ?>">
+                            </label>
+                        <?php else: ?>
+                            <input type="hidden" data-kk-bound="<?= $escaper->escapeHtmlAttr($bound) ?>"
+                                   value="<?= $escaper->escapeHtmlAttr($range[$bound] ?? '') ?>">
+                        <?php endif; ?>
+                        <?php if ($range['slider']): ?>
+                            <label class="kk-range__slider">
+                                <?php if (!$range['fields']): ?>
+                                    <span><?= $escaper->escapeHtml($label) ?></span>
+                                    <output></output>
+                                <?php else: ?>
+                                    <span class="kk-range__sr-only"><?= $escaper->escapeHtml($label) ?></span>
+                                <?php endif; ?>
+                                <input type="range" data-kk-slider="<?= $escaper->escapeHtmlAttr($bound) ?>"
+                                       min="<?= $escaper->escapeHtmlAttr($range['min']) ?>"
+                                       max="<?= $escaper->escapeHtmlAttr($range['max']) ?>"
+                                       step="<?= $escaper->escapeHtmlAttr($range['step']) ?>"
+                                       value="<?= $escaper->escapeHtmlAttr(
+                                           $range[$bound] ?? $range[$bound === 'from' ? 'min' : 'max']
+                                       ) ?>">
+                            </label>
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+            <?php if ($range['price']): ?>
+                <p class="kk-range__hint"><?= $escaper->escapeHtml(
+                    __('The maximum price is excluded unless both bounds are equal.')
+                ) ?></p>
+            <?php endif; ?>
+            <?php if ($range['existing'] !== ''): ?>
+                <label>
+                    <input type="checkbox" data-kk-union="<?= $escaper->escapeHtmlAttr($range['existing']) ?>"/>
+                    <?= $escaper->escapeHtml(__('Add to selected price ranges')) ?>
+                </label>
+            <?php endif; ?>
+            <p class="kk-range__error" aria-live="polite" data-kk-range-error></p>
+            <a class="kk-range__apply" data-kk-range-apply data-kk-link
+               href="<?= $escaper->escapeUrl($range['url']) ?>"><?= $escaper->escapeHtml(__('Apply range')) ?></a>
+        <?php endif; ?>
+        <?php foreach ($range['remove'] as $prior): ?>
+            <a href="<?= $escaper->escapeUrl($prior['url']) ?>" data-kk-link rel="nofollow">
+                <?= $escaper->escapeHtml(__('Remove %1', $prior['label'])) ?>
+            </a>
+        <?php endforeach; ?>
+    </fieldset>
+<?php endif; ?>
+<?php if ($range['intervals']): ?>
+    <ol class="items kk-range__intervals">
+        <?php foreach ($range['intervals'] as $interval): ?>
+            <li class="item">
+                <a href="<?= $escaper->escapeUrl($interval['url']) ?>" data-kk-link rel="nofollow">
+                    <?= $escaper->escapeHtml($interval['label']) ?>
+                    <span class="count"><?= (int) $interval['count'] ?></span>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ol>
+<?php endif; ?>

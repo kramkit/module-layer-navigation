@@ -1,0 +1,102 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Brand\Directory $block */
+/** @var \Magento\Framework\Escaper $escaper */
+if (!$block->enabled()) {
+    return;
+}
+$brands = $block->brands();
+$slider = $block->slider();
+$display = $block->display();
+$group = static function (string $label): string {
+    $initial = mb_strtoupper(mb_substr($label, 0, 1));
+    return preg_match('/^\p{L}$/uD', $initial) ? $initial : '#';
+};
+$letters = array_values(array_unique(array_map($group, array_column($brands, 'label'))));
+$alphabet = $display['empty_letters'] ? array_unique(array_merge(range('A', 'Z'), $letters)) : $letters;
+$styles = [];
+foreach (['width' => 'max-inline-size', 'image_width' => '--kk-brand-image-width', 'image_height' => '--kk-brand-image-height'] as $key => $property) {
+    if ($display[$key] > 0) {
+        $styles[] = $property . ':' . (int) $display[$key] . 'px';
+    }
+}
+foreach (['color', 'background'] as $property) {
+    if ($display[$property]) {
+        $styles[] = $property . ':' . $display[$property];
+    }
+}
+if ($display['columns'] > 0) {
+    $styles[] = '--kk-brand-columns:' . (int) $display['columns'];
+}
+?>
+<section class="kk-brands" data-kk-brands data-kk-brand-mode="<?= $slider ? 'slider' : 'list' ?>"
+         <?= $block->popup() ? 'data-kk-brand-popup-source' : '' ?>
+         style="<?= $escaper->escapeHtmlAttr(implode(';', $styles)) ?>"
+         <?php if ($slider): ?>data-kk-brand-columns="<?= (int) max(1, $display['columns']) ?>"
+             data-kk-brand-drag="<?= (int) $display['drag'] ?>"
+             data-kk-brand-loop="<?= (int) $display['loop'] ?>"
+             data-kk-brand-autoplay="<?= (int) $display['autoplay_seconds'] ?>"<?php endif; ?>
+         aria-label="<?= $escaper->escapeHtmlAttr($display['title'] ?: __('Brands')) ?>">
+    <?php if ($display['title'] !== ''): ?><h2><?= $escaper->escapeHtml($display['title']) ?></h2><?php endif; ?>
+    <?php if ($brands === []): ?>
+        <p><?= $escaper->escapeHtml(__('No brands are currently available.')) ?></p>
+    <?php elseif (!$slider && ($display['search'] || $display['alphabet'])): ?>
+        <div class="kk-brands__filters" data-kk-brands-controls hidden>
+            <?php if ($display['search']): ?>
+                <label><span><?= $escaper->escapeHtml(__('Search brands')) ?></span>
+                    <input type="search" data-kk-brands-search autocomplete="off">
+                </label>
+            <?php endif; ?>
+            <?php if ($display['alphabet']): ?>
+                <label><span><?= $escaper->escapeHtml(__('First letter')) ?></span>
+                    <select data-kk-brand-initial>
+                        <option value=""><?= $escaper->escapeHtml(__('All')) ?></option>
+                        <?php foreach ($alphabet as $letter): ?>
+                            <option value="<?= $escaper->escapeHtmlAttr($letter) ?>"
+                                    <?= in_array($letter, $letters, true) ? '' : 'disabled' ?>><?= $escaper->escapeHtml($letter) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+            <?php endif; ?>
+        </div>
+    <?php elseif ($slider && count($brands) > 1): ?>
+        <div class="kk-brands__slider-controls" data-kk-brands-controls hidden>
+            <?php if ($display['arrows']): ?>
+                <button type="button" data-kk-brand-step="-1" aria-label="<?= $escaper->escapeHtmlAttr(__('Previous brands')) ?>">‹</button>
+            <?php endif; ?>
+            <?php if ($display['pagination']): ?>
+                <span data-kk-brand-page data-kk-page-label="<?= $escaper->escapeHtmlAttr(__('Page %1 of %2')) ?>"></span>
+            <?php endif; ?>
+            <?php if ($display['arrows']): ?>
+                <button type="button" data-kk-brand-step="1" aria-label="<?= $escaper->escapeHtmlAttr(__('Next brands')) ?>">›</button>
+            <?php endif; ?>
+            <?php if ($display['autoplay_seconds']): ?>
+                <button type="button" data-kk-brand-autoplay-toggle aria-pressed="false" hidden>
+                    <?= $escaper->escapeHtml(__('Pause automatic scrolling')) ?>
+                </button>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+    <?php if ($brands !== []): ?>
+        <ul class="kk-brands__items" data-kk-brand-items>
+            <?php foreach ($brands as $brand): ?>
+                <?php $logo = $display['logos'] && $brand['small_image'] !== ''; ?>
+                <li data-kk-brand-item data-kk-label="<?= $escaper->escapeHtmlAttr($brand['label']) ?>"
+                    data-kk-count="<?= (int) $brand['count'] ?>" data-kk-initial="<?= $escaper->escapeHtmlAttr($group($brand['label'])) ?>">
+                    <a href="<?= $escaper->escapeUrl($brand['url']) ?>" class="kk-brands__tile"
+                       aria-label="<?= $escaper->escapeHtmlAttr($brand['label']) ?>">
+                        <?php if ($logo): ?>
+                            <img src="<?= $escaper->escapeUrl($brand['small_image']) ?>"
+                                 alt="<?= $escaper->escapeHtmlAttr($brand['small_alt']) ?>"
+                                 width="<?= (int) $display['image_width'] ?>" height="<?= (int) $display['image_height'] ?>" loading="lazy">
+                        <?php endif; ?>
+                        <?php if ($display['labels'] || !$logo): ?><span><?= $escaper->escapeHtml($brand['label']) ?></span><?php endif; ?>
+                        <?php if ($display['counts']): ?><span>(<?= (int) $brand['count'] ?>)</span><?php endif; ?>
+                    </a>
+                    <?php $tooltip = $block->tooltip($brand); ?>
+                    <?php require __DIR__ . '/tooltip.phtml'; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+        <p data-kk-brand-empty role="status" hidden><?= $escaper->escapeHtml(__('No matching brands.')) ?></p>
+    <?php endif; ?>
+</section>

@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="presentation" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Panel Behavior</label>
+        <field id="placement" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Filter Placement</label>
+            <source_model>KramKit\LayerNavigation\Model\Presentation\Placement</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="sticky" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Keep Desktop Filters in View</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="accordion" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Open One Filter at a Time</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+    </group>
+    <group id="category_tree" translate="label" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Category Navigation</label>
+        <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Category Tree</label>
+            <frontend_model>KramKit\LayerNavigation\Block\Adminhtml\CategoryLink</frontend_model>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="before_filters" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Place Categories Before Top Filters</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="anchor" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Start the Tree At</label>
+            <source_model>KramKit\LayerNavigation\Model\Presentation\Anchor</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="depth" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Depth</label>
+            <comment>Enter a whole number from 1 to 8. The default is 2.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="exclude" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Excluded Category IDs</label>
+            <comment>Separate category IDs with commas or spaces. The category and its descendants are omitted.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="thumbnails" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Show Category Thumbnails</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="mode" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Category Selection Mode</label>
+            <comment>Multiple selection is available with the OpenSearch storefront index.</comment>
+            <source_model>KramKit\LayerNavigation\Model\Presentation\CategoryMode</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="display" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Open Category Branches</label>
+            <source_model>KramKit\LayerNavigation\Model\Presentation\CategoryDisplay</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="counts" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Counts Beside Categories</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="count_limit" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Maximum Counted Categories</label>
+            <comment>Enter a whole number from 1 to 2,000. Additional categories remain selectable.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+    </group>
+    <group id="category_links" translate="label" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Subcategory Shortcuts</label>
+        <field id="view" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Shortcut Format</label>
+            <source_model>KramKit\LayerNavigation\Model\Presentation\CategoryView</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="image_size" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Tile Size (px)</label>
+            <comment>Enter a whole number from 1 to 600. The default is 100.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="show_labels" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Names Under Thumbnails</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="carousel" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Scroll Tiles Horizontally</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="page_size" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Visible Tiles per Row</label>
+            <comment>Enter a whole number from 1 to 12. Narrow screens may show fewer tiles.</comment>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+        <field id="loop" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Return to the First Tile</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Presentation\Backend</backend_model>
+        </field>
+    </group>
+</include>

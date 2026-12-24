@@ -1,0 +1,94 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Adminhtml\Brand\Management $block */
+/** @var \Magento\Framework\Escaper $escaper */
+use KramKit\LayerNavigation\Model\Brand\Metadata;
+
+$row = $block->displayFields($store, $option, $rows[$option]);
+$cmsBlocks = $block->cmsBlocks($store);
+$groups = [
+    (string) __('Brand identity') => [
+        'title' => [__('Brand Display Name'), 'text', __('Leave blank to use the attribute option label.')],
+        'alias' => [__('Brand Page URL Key'), 'text', __('Use lowercase letters, numbers and hyphens.')],
+        'short_description' => [__('Brand Summary'), 'textarea'],
+    ],
+    (string) __('Brand landing page') => [
+        'description' => [__('Brand Page Introduction'), 'textarea'],
+        'image' => [__('Header Image Media Path'), 'text', __('Example: wysiwyg/brands/sample.webp')],
+        'alt' => [__('Header Image Alt Text'), 'text'],
+        'cms_block' => [__('Block Above the Product List'), 'cms'],
+        'cms_block_bottom' => [__('Block Below the Product List'), 'cms'],
+        'product_positions' => [__('Products to Feature First'), 'textarea', __('Enter up to 250 product IDs separated by commas.')],
+    ],
+    (string) __('Search metadata') => [
+        'meta_description' => [__('Meta Description'), 'textarea'],
+        'meta_title' => [__('Meta Title'), 'text'],
+        'meta_keywords' => [__('Meta Keywords'), 'text'],
+    ],
+    (string) __('Directory and carousel') => [
+        'small_image' => [__('Brand Logo Media Path'), 'text'],
+        'small_alt' => [__('Brand Logo Alt Text'), 'text'],
+        'show_directory' => [__('Show in Brand Directory'), 'yesno'],
+        'position' => [__('Directory Order'), 'number'],
+        'show_slider' => [__('Include in Logo Carousel'), 'yesno'],
+        'slider_position' => [__('Carousel Order'), 'number'],
+        'allow_empty' => [__('Keep Visible When Empty'), 'yesno', __('The store or placement must also allow empty brands.')],
+    ],
+];
+?>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('*/*/save', compact('store', 'option'))) ?>">
+    <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+    <h2><?= $escaper->escapeHtml(__('Edit %1', $rows[$option]['label'])) ?></h2>
+    <?php foreach ($groups as $heading => $fields): ?>
+        <fieldset class="admin__fieldset">
+            <legend class="admin__legend"><?= $escaper->escapeHtml($heading) ?></legend>
+            <?php foreach ($fields as $field => $config): ?>
+                <?php
+                [$label, $type] = $config;
+                $value = (string) ($row[$field] ?? '');
+                $maxLength = Metadata::TEXT[$field] ?? 3000;
+                $controlId = 'kk-brand-' . $field;
+                ?>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="<?= $escaper->escapeHtmlAttr($controlId) ?>">
+                        <?= $escaper->escapeHtml($label) ?>
+                    </label>
+                    <div class="admin__field-control">
+                        <?php if ($type === 'textarea'): ?>
+                            <textarea class="admin__control-textarea" name="brand[<?= $escaper->escapeHtmlAttr($field) ?>]"
+                                      id="<?= $escaper->escapeHtmlAttr($controlId) ?>"
+                                      maxlength="<?= (int) $maxLength ?>" rows="4"><?= $escaper->escapeHtml($value) ?></textarea>
+                        <?php elseif ($type === 'yesno' || $type === 'cms'): ?>
+                            <?php
+                            $choices = ['1' => __('Yes'), '0' => __('No')];
+                            if ($type === 'cms') {
+                                $choices = ['' => __('None')] + $cmsBlocks;
+                                if ($value !== '' && !isset($choices[$value])) {
+                                    $choices[$value] = $value;
+                                }
+                            }
+                            ?>
+                            <select class="admin__control-select" name="brand[<?= $escaper->escapeHtmlAttr($field) ?>]"
+                                    id="<?= $escaper->escapeHtmlAttr($controlId) ?>">
+                                <?php foreach ($choices as $key => $choice): ?>
+                                    <option value="<?= $escaper->escapeHtmlAttr($key) ?>"<?= (string) $key === $value ? ' selected' : '' ?>>
+                                        <?= $escaper->escapeHtml($choice) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        <?php else: ?>
+                            <input class="admin__control-text" name="brand[<?= $escaper->escapeHtmlAttr($field) ?>]"
+                                   id="<?= $escaper->escapeHtmlAttr($controlId) ?>" type="<?= $escaper->escapeHtmlAttr($type) ?>"
+                                   value="<?= $escaper->escapeHtmlAttr($value) ?>"
+                                   <?php if ($type === 'number'): ?>min="0" max="2147483647" step="1"
+                                   <?php else: ?>maxlength="<?= (int) $maxLength ?>"<?php endif; ?>>
+                        <?php endif; ?>
+                        <?php if (isset($config[2])): ?>
+                            <div class="admin__field-note"><?= $escaper->escapeHtml($config[2]) ?></div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </fieldset>
+    <?php endforeach; ?>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save Brand')) ?></button>
+</form>

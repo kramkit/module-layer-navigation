@@ -1,0 +1,106 @@
+<?php
+/** @var \KramKit\LayerNavigation\Block\Adminhtml\Brand\Management $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$stores = $block->stores();
+try {
+    $store = $block->selectedStore($stores);
+    $error = '';
+    $rows = $block->data($store);
+} catch (\Magento\Framework\Exception\LocalizedException $exception) {
+    $store ??= 0;
+    $error = $exception->getMessage();
+    $rows = [];
+}
+$option = (int) $block->getRequest()->getParam('option');
+$search = mb_substr(trim((string) $block->getRequest()->getParam('q', '')), 0, 255);
+$pageSize = $block::PAGE_SIZE;
+$indexUrl = $block->getUrl('*/*/index');
+?>
+<form method="get" action="<?= $escaper->escapeUrl($indexUrl) ?>" class="kk-brand-lookup">
+    <label>
+        <span><?= $escaper->escapeHtml(__('Store View')) ?></span>
+        <select class="admin__control-select" id="kk-brand-store" name="store">
+            <?php foreach ($stores as $id => $label): ?>
+                <option value="<?= (int) $id ?>"<?= $id === $store ? ' selected' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </label>
+    <?php if (!$option): ?>
+        <label>
+            <span><?= $escaper->escapeHtml(__('Search by name or option ID')) ?></span>
+            <input class="admin__control-text" id="kk-brand-search" type="search" name="q" maxlength="255"
+                   value="<?= $escaper->escapeHtmlAttr($search) ?>">
+        </label>
+    <?php endif; ?>
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('View Brands')) ?></button>
+</form>
+<?php if ($error !== ''): ?>
+    <div class="message message-notice"><?= $escaper->escapeHtml($error) ?></div>
+    <?php return; ?>
+<?php endif; ?>
+<?php if ($option > 0): ?>
+    <?php if (!isset($rows[$option])): ?>
+        <div class="message message-error"><?= $escaper->escapeHtml(__('This brand is unavailable in the selected store view.')) ?></div>
+    <?php else: ?>
+        <?php require __DIR__ . '/edit.phtml'; ?>
+    <?php endif; ?>
+    <p><a href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', ['store' => $store])) ?>">
+        <?= $escaper->escapeHtml(__('Back to Brand Profiles')) ?>
+    </a></p>
+    <?php return; ?>
+<?php endif; ?>
+<?php
+if ($search !== '') {
+    $rows = array_filter($rows, static fn (array $row, int $id): bool => (string) $id === $search
+        || mb_stripos($row['label'], $search) !== false || mb_stripos($row['title'] ?? '', $search) !== false, ARRAY_FILTER_USE_BOTH);
+}
+$pages = max(1, (int) ceil(count($rows) / $pageSize));
+$page = min($pages, max(1, (int) $block->getRequest()->getParam('page', 1)));
+?>
+<?php if ($rows === []): ?>
+    <p><?= $escaper->escapeHtml(__('No brand options found.')) ?></p>
+    <?php return; ?>
+<?php endif; ?>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('*/*/massSlider', compact('store', 'page') + ['q' => $search])) ?>">
+    <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+    <button type="submit" name="slider" value="1" class="action-secondary"><?= $escaper->escapeHtml(__('Include Selected in Logo Carousel')) ?></button>
+    <button type="submit" name="slider" value="0" class="action-secondary"><?= $escaper->escapeHtml(__('Exclude Selected from Logo Carousel')) ?></button>
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <?php foreach ([__('Select'), __('Option ID'), __('Attribute Option'), __('Brand Title'), __('Directory'), __('Logo Carousel'), __('Carousel Order'), __('Action')] as $heading): ?>
+                <th scope="col" class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach (array_slice($rows, ($page - 1) * $pageSize, $pageSize, true) as $id => $row): ?>
+            <tr>
+                <td><input class="admin__control-checkbox" type="checkbox" name="options[]" value="<?= (int) $id ?>"
+                           id="kk-brand-option-<?= (int) $id ?>" aria-label="<?= $escaper->escapeHtmlAttr(__('Select %1', $row['label'])) ?>">
+                    <label for="kk-brand-option-<?= (int) $id ?>"></label></td>
+                <td><?= (int) $id ?></td>
+                <td><?= $escaper->escapeHtml($row['label']) ?></td>
+                <td><?= $escaper->escapeHtml(($row['title'] ?? '') ?: $row['label']) ?></td>
+                <td><?= $escaper->escapeHtml($row['show_directory'] ? __('Yes') : __('No')) ?></td>
+                <td><?= $escaper->escapeHtml($row['show_slider'] ? __('Yes') : __('No')) ?></td>
+                <td><?= $escaper->escapeHtml($row['slider_position'] ?? '') ?></td>
+                <td><a href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', ['store' => $store, 'option' => $id])) ?>">
+                    <?= $escaper->escapeHtml(__('Edit')) ?></a></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</form>
+<?php if ($pages > 1): ?>
+    <nav aria-label="<?= $escaper->escapeHtmlAttr(__('Brand Profile Pagination')) ?>">
+        <?php foreach ([$page - 1 => __('Previous'), $page + 1 => __('Next')] as $target => $label): ?>
+            <?php if ($target >= 1 && $target <= $pages): ?>
+                <a href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', ['store' => $store, 'q' => $search, 'page' => $target])) ?>">
+                    <?= $escaper->escapeHtml($label) ?>
+                </a>
+            <?php endif; ?>
+        <?php endforeach; ?>
+        <span><?= $escaper->escapeHtml(__('Page %1 of %2', $page, $pages)) ?></span>
+    </nav>
+<?php endif; ?>

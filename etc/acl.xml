@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::content">
+                    <resource id="KramKit_LayerNavigation::brands" title="Brand Profiles" sortOrder="275"/>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="KramKit_LayerNavigation::config" title="KramKit Improved Layered Navigation" sortOrder="260"/>
+                            <resource id="KramKit_LayerNavigation::analytics" title="KramKit Filter Usage" sortOrder="265">
+                                <resource id="KramKit_LayerNavigation::analytics_report" title="Read Filter Usage Report"/>
+                                <resource id="KramKit_LayerNavigation::analytics_apply" title="Preview and Apply Filter Sorting"/>
+                            </resource>
+                            <resource id="KramKit_LayerNavigation::management" title="KramKit Navigation API" sortOrder="270">
+                                <resource id="KramKit_LayerNavigation::profiles" title="Attribute Profiles">
+                                    <resource id="KramKit_LayerNavigation::profiles_read" title="Read Attribute Profiles"/>
+                                    <resource id="KramKit_LayerNavigation::profiles_write" title="Create and Update Attribute Profiles"/>
+                                    <resource id="KramKit_LayerNavigation::profiles_delete" title="Delete Attribute Profiles"/>
+                                </resource>
+                                <resource id="KramKit_LayerNavigation::options" title="Option Content">
+                                    <resource id="KramKit_LayerNavigation::options_read" title="Read Option Content"/>
+                                    <resource id="KramKit_LayerNavigation::options_write" title="Create and Update Option Content"/>
+                                    <resource id="KramKit_LayerNavigation::options_delete" title="Delete Option Content"/>
+                                </resource>
+                                <resource id="KramKit_LayerNavigation::landings" title="Landing Rules">
+                                    <resource id="KramKit_LayerNavigation::landings_read" title="Read Landing Rules"/>
+                                    <resource id="KramKit_LayerNavigation::landings_write" title="Create and Update Landing Rules"/>
+                                    <resource id="KramKit_LayerNavigation::landings_delete" title="Delete Landing Rules"/>
+                                </resource>
+                            </resource>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

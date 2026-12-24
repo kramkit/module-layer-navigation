@@ -1,0 +1,20 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$text = (string) $block->getData('text');
+$image = (string) $block->getData('image');
+$cms = $block->getChildHtml('cms');
+if ($text === '' && $image === '' && $cms === '') {
+    return;
+}
+?>
+<section class="kk-page-content" data-kk-page-content="<?= $escaper->escapeHtmlAttr($block->getData('position')) ?>">
+    <?php if ($image !== ''): ?>
+        <img src="<?= $escaper->escapeUrl($image) ?>"
+             alt="<?= $escaper->escapeHtmlAttr($block->getData('image_alt')) ?>" loading="lazy">
+    <?php endif; ?>
+    <?php if ($text !== ''): ?>
+        <p><?= /* @noEscape */ nl2br($escaper->escapeHtml($text)) ?></p>
+    <?php endif; ?>
+    <?= /* @noEscape */ $cms ?>
+</section>

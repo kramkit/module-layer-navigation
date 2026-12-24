@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="grouping" translate="label" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Grouped Filter Options</label>
+        <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enable Option Groups</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <backend_model>KramKit\LayerNavigation\Model\Group\Backend</backend_model>
+        </field>
+        <field id="groups" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Option Groups</label>
+            <frontend_model>KramKit\LayerNavigation\Block\Adminhtml\Groups</frontend_model>
+            <backend_model>KramKit\LayerNavigation\Model\Group\Backend</backend_model>
+            <comment>Groups appear in filters configured for ANY or ALL selection. Each enabled group matches any of its member options. Use the scope checkbox to inherit groups, or remove all groups to clear them at this scope.</comment>
+        </field>
+    </group>
+</include>

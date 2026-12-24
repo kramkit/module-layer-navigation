@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="KramKit_LayerNavigation">
+        <sequence>
+            <module name="Magento_Csp"/>
+            <module name="Magento_PageCache"/>
+            <module name="Magento_Cms"/>
+            <module name="Magento_MediaStorage"/>
+            <module name="Magento_CatalogSearch"/>
+            <module name="Magento_LayeredNavigation"/>
+            <module name="Magento_Swatches"/>
+            <module name="Magento_SwatchesLayeredNavigation"/>
+            <module name="Magento_UrlRewrite"/>
+            <module name="Magento_Webapi"/>
+            <module name="Magento_Sitemap"/>
+            <module name="Magento_Widget"/>
+            <module name="Magento_CatalogGraphQl"/>
+            <module name="Magento_GraphQl"/>
+            <module name="Magento_StoreGraphQl"/>
+        </sequence>
+    </module>
+</config>
