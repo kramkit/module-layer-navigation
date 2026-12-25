@@ -1,6 +1,12 @@
 # KramKit Improved Layered Navigation
 
-## Unreleased · 2026-12-23
+## 1.0.0-rc.1
+
+- First numbered release candidate for layered filters on Hyvä and Luma, including option groups, saved views, content and URL rules, and the brand directory.
+- Preserves serialized navigation state when ElasticSuite is present. The fixed brand filter only removes entries from Magento's active filter list.
+- Verify theme rendering, filter counts, indexed prices, cache hits and cold responses, and search and SEO integrations in staging. See the [acceptance plan](docs/PARITY.md) and [verification record](docs/VERIFICATION.md).
+
+## Development notes · 2026-12-23
 
 - Stabilized the standard Luma category header, filter accordion and product grid during initialization and subsequent page loads.
 - Reused the current compact preview for one immediate Apply action on both themes. Added an offline tool for analyzing paired session aggregates.
@@ -9,7 +15,7 @@
 - Added a guarded million-product catalog fixture with independent checks for product order, SKU, price and total on both websites.
 - Adapted request reset and CSP nonce handling for older Magento Open Source releases. See the verification record for the tested scope.
 
-## Unreleased · 2026-12-22
+## Development notes · 2026-12-22
 
 - Reduced filter response sizes on Hyvä and Luma using compact HTML for category and search updates on PHP 8.4+. Kept the full-page fallback and the existing JSON contract. See the [cache instructions](docs/LISTING.md#compact-storefront-updates).
 - Moved keyboard focus to the named product region or empty message on Luma to avoid reading the entire product column.
@@ -25,7 +31,7 @@
 - Added a reproducible single-shard search benchmark and per-website latency reporting in the concurrent guest check.
 - Kept the configuration paths and stored view format unchanged.
 
-## Unreleased · 2026-12-21
+## Development notes · 2026-12-21
 
 - Organized the filter layout editor around unused filters and two storefront panels. Added searchable topic headings for brands and product loading. Configuration paths, option values and API keys remain unchanged.
 - Replaced the row of brand initials with a selector and grouped mobile changes with the result count and confirmation controls.
