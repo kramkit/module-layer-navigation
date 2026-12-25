@@ -22,8 +22,12 @@ final class FixedFilter
             : $filters;
     }
 
-    public function afterGetActiveFilters(State $subject, array $items): array
+    public function afterGetActiveFilters(State|Navigation $subject, mixed $items): mixed
     {
+        // Some navigation blocks use this method for serialized expansion state.
+        if (!$subject instanceof State || !is_array($items)) {
+            return $items;
+        }
         $code = $this->brandContext->attribute();
         return $code !== ''
             ? array_filter($items, static fn ($item): bool => $item->getFilter()->getRequestVar() !== $code)

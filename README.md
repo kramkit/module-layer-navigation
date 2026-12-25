@@ -1,6 +1,6 @@
 # KramKit Improved Layered Navigation
 
-Free Magento 2 extension from [KramKit.com](https://kramkit.com/). Distributed under the [MIT license](LICENSE). See the [change log and rollback instructions](CHANGELOG.md) and [local verification record](docs/VERIFICATION.md) before deployment. The package has not been published.
+Free Magento 2 extension from [KramKit.com](https://kramkit.com/). Distributed under the [MIT license](LICENSE). See the [change log and rollback instructions](CHANGELOG.md) and [local verification record](docs/VERIFICATION.md) before deployment. Version `1.0.0-rc.1` is the first numbered release candidate. Verify the configuration, storefront theme and search integrations on a staging copy before deployment.
 
 [Configuration](docs/MERCHANT.md) · [Acceptance plan](docs/PARITY.md) · [Delivery plan](docs/DELIVERY.md) · [Roadmap](docs/ROADMAP.md) · [Configuration guide](docs/configuration-map.md) · [Verification record](docs/VERIFICATION.md)
 
@@ -43,11 +43,13 @@ php bin/magento setup:static-content:deploy -f en_US nl_NL de_DE fr_FR es_ES it_
 php bin/magento cache:clean translate block_html full_page
 ```
 
-## Local installation
+## Installation
+
+Install the exact release candidate from Packagist on a staging Magento project.
 
 The target local setup uses Magento Open Source 2.4.9, PHP 8.4, OpenSearch, Hyvä Default 1.5.7 and the bundled Luma theme. Consult the verification record for the scenarios exercised. Install the desired theme separately.
 
-For a source checkout next to the Magento root, add this entry to the root Composer `repositories` array. Adjust the path to your checkout. Use mirroring to keep Magento templates inside the application root.
+To use a local source checkout, check out the matching `v1.0.0-rc.1` tag and add this entry to the root Composer `repositories` array before installing. Use mirroring to keep Magento templates inside the application root.
 
 ```json
 {
@@ -55,15 +57,15 @@ For a source checkout next to the Magento root, add this entry to the root Compo
     "url": "../magento_modules/modules/KramKit_LayerNavigation",
     "options": {
         "symlink": false,
-        "versions": {"kramkit/module-layer-navigation": "dev-main"}
+        "versions": {"kramkit/module-layer-navigation": "1.0.0-rc.1"}
     }
 }
 ```
 
-Run from the development Magento root.
+Run from the staging Magento root.
 
 ```sh
-composer require kramkit/module-layer-navigation:dev-main
+composer require kramkit/module-layer-navigation:1.0.0-rc.1
 php bin/magento module:enable KramKit_LayerNavigation
 php bin/magento setup:upgrade
 php bin/magento indexer:reindex catalog_product_price catalogsearch_fulltext
